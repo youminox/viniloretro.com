@@ -1080,6 +1080,85 @@ export function getContextualAmazonProducts(
     };
   }
 
+  // 1b. SPECIFIC MODEL REVIEWS (AT-LP120X, AT-LP60X, SONY PS-LX310BT, VICTROLA, EDIFIER)
+  if (s.includes("lp120x")) {
+    return {
+      sectionTitle: "🎛️ Audio-Technica AT-LP120XUSB y Accesorios Recomendados en Amazon",
+      sectionSubtitle:
+        "El giradiscos profesional de tracción directa junto con los monitores activos y aguja elíptica oficial para exprimirlo al máximo:",
+      products: [
+        CATALOG.AT_LP120XUSB,
+        CATALOG.EDIFIER_R1280DB,
+        CATALOG.NEEDLE_ATVMN95E,
+      ],
+    };
+  }
+
+  if (s.includes("lp60x") && s.includes("lx310bt")) {
+    return {
+      sectionTitle: "⚖️ Comparativa Directa en Amazon: AT-LP60X vs Sony PS-LX310BT",
+      sectionSubtitle:
+        "Comprueba la disponibilidad oficial de los dos giradiscos automáticos más recomendados del mercado y su versión Bluetooth:",
+      products: [
+        CATALOG.AT_LP60XBT,
+        CATALOG.SONY_PSLX310BT,
+        CATALOG.AT_LP60X,
+      ],
+    };
+  }
+
+  if (s.includes("lp60x")) {
+    return {
+      sectionTitle: "🏆 Audio-Technica AT-LP60X y Versiones Oficiales en Amazon",
+      sectionSubtitle:
+        "Elige entre el modelo estándar por cable RCA, la versión inalámbrica Bluetooth aptX o acompáñalo con altavoces Edifier:",
+      products: [
+        CATALOG.AT_LP60X,
+        CATALOG.AT_LP60XBT,
+        CATALOG.EDIFIER_R1280DB,
+      ],
+    };
+  }
+
+  if (s.includes("lx310bt") || s.includes("sony-ps")) {
+    return {
+      sectionTitle: "✨ Sony PS-LX310BT y Alternativas Automáticas en Amazon",
+      sectionSubtitle:
+        "El giradiscos Bluetooth minimalista de Sony junto a sus dos compañeros ideales en calidad-precio y sonido estéreo:",
+      products: [
+        CATALOG.SONY_PSLX310BT,
+        CATALOG.AT_LP60XBT,
+        CATALOG.EDIFIER_R1280DB,
+      ],
+    };
+  }
+
+  if (s.includes("victrola")) {
+    return {
+      sectionTitle: "📻 Victrola 6-en-1 Nostalgic y Modelos Vintage en Amazon",
+      sectionSubtitle:
+        "El clásico centro musical en madera con CD, Cassette y Vinilo, más alternativas retro y de alta fidelidad:",
+      products: [
+        CATALOG.VICTROLA_EMPIRE_6IN1,
+        CATALOG.CROSLEY_CRUISER_PLUS,
+        CATALOG.AT_LP60X,
+      ],
+    };
+  }
+
+  if (s.includes("edifier")) {
+    return {
+      sectionTitle: "🔊 Edifier R1280DB y Tocadiscos Compatibles en Amazon",
+      sectionSubtitle:
+        "Los monitores activos de madera 42W RMS más recomendados para conectar directamente por RCA a tu tornamesa:",
+      products: [
+        CATALOG.EDIFIER_R1280DB,
+        CATALOG.AT_LP60X,
+        CATALOG.AT_LP120XUSB,
+      ],
+    };
+  }
+
   // 2. NEEDLES & STYLUS POSTS ("aguja", "pua", "púa")
   if (
     s.includes("aguja") ||

@@ -104,6 +104,9 @@ export default function HomePage() {
   const turntableGuides = getFeaturedTurntableGuides(6);
   const topSeoPosts = getTopSeoPosts(9);
   const categories = getAllCategories();
+  const countOf = (slug: string) =>
+    categories.find((c) => c.slug === slug)?.count || 0;
+  const totalCountFormatted = allPosts.length.toLocaleString("es-ES");
 
   const explorerPosts = [
     ...turntableGuides,
@@ -155,7 +158,7 @@ export default function HomePage() {
       k: "decada-50-60",
       name: "Años 50 y 60",
       img: "/images/cantantes-famosos-de-los-anos-50-y-su-influencia-en-el-genero-jazz.jpg",
-      role: "855 artículos · Jazz, Rock & Roll e Invasión Británica",
+      role: `${countOf("decada-50") + countOf("decada-60")} artículos · Jazz, Rock & Roll e Invasión Británica`,
       d: "El nacimiento del LP de microsurco de 12 pulgadas: de las leyendas del Jazz, Blues, Bolero y Elvis en los 50 a la revolución de The Beatles, el Soul y la psicodelia de los 60.",
       href: "/decada-50/",
     },
@@ -163,7 +166,7 @@ export default function HomePage() {
       k: "decada-70",
       name: "Extraordinarios Años 70",
       img: "/images/Analisis-del-estilo-musical-de-Queen-en-los-70.jpg",
-      role: "235 artículos · Rock Sinfónico, Hard Rock y Disco",
+      role: `${countOf("decada-70")} artículos · Rock Sinfónico, Hard Rock y Disco`,
       d: "La cumbre del álbum conceptual en vinilo: Queen, Led Zeppelin, Pink Floyd, David Bowie, ABBA, Bob Marley, Carlos Santana y las producciones analógicas más ambiciosas.",
       href: "/decada-70/",
     },
@@ -171,7 +174,7 @@ export default function HomePage() {
       k: "decada-80-90",
       name: "Años 80 y 90",
       img: "/images/Cantantes-de-pop-en-los-anos-80-en-Argentina.jpg",
-      role: "451 artículos · Pop, Synth-Pop y Rock en Español",
+      role: `${countOf("decada-80") + countOf("decada-90")} artículos · Pop, Synth-Pop y Rock en Español`,
       d: "Los grandes himnos de Argentina, España, México, Italia, Brasil y el mundo: del synth-pop y el rock latino de los 80 al rock alternativo, grunge y baladas de los 90.",
       href: "/decada-80/",
     },
@@ -179,7 +182,7 @@ export default function HomePage() {
       k: "opera-lirica",
       name: "Cantantes de Ópera",
       img: "/images/principales-exponentes-de-la-opera-en-Italia.jpg",
-      role: "258 artículos · Tenores, Sopranos y Barítonos",
+      role: `${countOf("cantantes-de-opera")} artículos · Tenores, Sopranos y Barítonos`,
       d: "La música lírica fue uno de los primeros géneros en brillar en alta fidelidad: grabaciones históricas de La Scala, Nápoles, Viena y Madrid donde el vinilo captura cada armónico vocal.",
       href: "/cantantes-de-opera/",
     },
@@ -195,7 +198,7 @@ export default function HomePage() {
       note: "Guías técnicas, reseñas y biografías musicales",
     },
     {
-      v: 600,
+      v: countOf("decada-50"),
       dec: 0,
       u: "guías",
       l: "Década de los 50",
@@ -203,7 +206,7 @@ export default function HomePage() {
       note: "Jazz, Rock & Roll, Blues, Tango y Bolero",
     },
     {
-      v: 698,
+      v: countOf("decada-60") + countOf("decada-70") + countOf("decada-80"),
       dec: 0,
       u: "guías",
       l: "Años 60, 70 y 80",
@@ -211,7 +214,7 @@ export default function HomePage() {
       note: "Rock clásico, Psicodelia, Disco y Pop en español",
     },
     {
-      v: 258,
+      v: countOf("cantantes-de-opera"),
       dec: 0,
       u: "artículos",
       l: "Cantantes de Ópera",
@@ -219,7 +222,7 @@ export default function HomePage() {
       note: "Tenores, sopranos y grandes teatros líricos",
     },
     {
-      v: 243,
+      v: countOf("decada-90"),
       dec: 0,
       u: "guías",
       l: "Década de los 90",
@@ -227,12 +230,12 @@ export default function HomePage() {
       note: "Rock alternativo, Pop latino y grandes voces",
     },
     {
-      v: 95,
+      v: countOf("resenas") + countOf("curiosidades"),
       dec: 0,
       u: "manuales",
       l: "Tocadiscos y Agujas",
       pct: 90,
-      note: "33 reseñas de tornamesas + 62 guías técnicas",
+      note: `${countOf("resenas")} reseñas de tornamesas + ${countOf("curiosidades")} guías técnicas`,
     },
   ];
 
@@ -597,9 +600,25 @@ export default function HomePage() {
             center="/images/El-Renacer-del-Vinilo-La-Magia-de-los-Discos-de-Vinilo.jpg"
           />
           <p className="mt-10 text-center text-sm text-[var(--muted)]">
-            ¿Buscas un artista, década o guía de mantenimiento específica?{" "}
+            Explora nuestras secciones clave:{" "}
+            <Link href="/resenas/" className="font-bold text-[#b45309] underline mx-1">
+              Reseñas de Tocadiscos
+            </Link>
+            ·
+            <Link href="/curiosidades/" className="font-bold text-[#b45309] underline mx-1">
+              Guías y Agujas
+            </Link>
+            ·
+            <Link href="/decada-80/" className="font-bold text-[#b45309] underline mx-1">
+              Años 80
+            </Link>
+            ·
+            <Link href="/decada-90/" className="font-bold text-[#b45309] underline mx-1">
+              Años 90
+            </Link>
+            ·{" "}
             <Link href="/mapa-del-sitio/" className="font-bold text-[#b45309] underline">
-              Explorar el índice completo de los {allPosts.length.toLocaleString("es-PE")} artículos →
+              Índice completo de los {totalCountFormatted} artículos →
             </Link>
           </p>
         </section>
@@ -633,11 +652,11 @@ export default function HomePage() {
                   Historia y renacimiento del vinilo
                 </Link>
                 <Link
-                  href="/curiosidades/explorando-la-nostalgia-como-se-llaman-las-maquinas-tocadiscos/"
+                  href="/curiosidades/como-se-llamaba-antiguamente-al-tocadiscos-descubre-la-historia/"
                   className="btn btn-glass"
                   data-magnetic
                 >
-                  Evolución de las máquinas tocadiscos
+                  Evolución de los tocadiscos antiguos
                 </Link>
               </div>
             </div>
@@ -1150,7 +1169,7 @@ export default function HomePage() {
                   <li>• Verificación de cápsula, tipo de púa y fuerza de apoyo</li>
                   <li>• Guías claras de conexión Phono, Line RCA y altavoces</li>
                   <li>• Contexto histórico y discográfico por década y país</li>
-                  <li>• Asesor IA entrenado con los 1,895 artículos del portal</li>
+                  <li>• Asesor IA entrenado con los {totalCountFormatted} artículos del portal</li>
                 </ul>
               </div>
               <div className="card spot p-6" data-reveal data-reveal-delay="1">

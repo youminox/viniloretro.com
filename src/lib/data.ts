@@ -1,6 +1,7 @@
 import postsData from "../../data/posts.json";
 import pagesData from "../../data/pages.json";
 import categoriesData from "../../data/categories.json";
+import redirectsData from "../../data/redirects.json";
 
 export const SITE_NAME = "Vinilo Retro";
 export const SITE_URL = "https://viniloretro.com";
@@ -35,6 +36,7 @@ export interface Post {
   featuredImageUrl: string;
   inlineRelated?: InlineRelatedLink[];
   isTopSeo?: boolean;
+  noindex?: boolean;
   type: string;
   status: string;
 }
@@ -62,6 +64,33 @@ for (const c of categories) {
   categoryBySlugMap.set(c.slug, c);
 }
 
+const redirectBySourceMap = new Map<string, string>();
+const redirectBySlugMap = new Map<string, string>();
+for (const r of redirectsData as { source: string; destination: string }[]) {
+  const normSrc = r.source.endsWith("/") ? r.source : `${r.source}/`;
+  redirectBySourceMap.set(normSrc, r.destination);
+  const parts = normSrc.replace(/^\/|\/$/g, "").split("/");
+  if (parts.length === 2) {
+    redirectBySlugMap.set(parts[1], r.destination);
+  }
+}
+
+export function getRedirectDestination(
+  categoryOrPath: string,
+  slug?: string
+): string | undefined {
+  if (slug) {
+    const exact = redirectBySourceMap.get(`/${categoryOrPath}/${slug}/`);
+    if (exact) return exact;
+    return redirectBySlugMap.get(slug);
+  }
+  const norm = categoryOrPath.startsWith("/")
+    ? categoryOrPath
+    : `/${categoryOrPath}`;
+  const withSlash = norm.endsWith("/") ? norm : `${norm}/`;
+  return redirectBySourceMap.get(withSlash);
+}
+
 export function getAllPosts(): Post[] {
   return posts;
 }
@@ -87,23 +116,27 @@ export function getPostsByCategory(categorySlug: string): Post[] {
 }
 
 export function getTopSeoPosts(limit = 12): Post[] {
-  const topPosts = posts.filter((p) => p.isTopSeo);
+  const topPosts = posts.filter((p) => p.isTopSeo && !p.noindex);
   return topPosts.slice(0, limit);
 }
 
 const PRIORITY_TURNTABLE_SLUGS = [
+  "los-mejores-tocadiscos-de-vinilo-en-amazon-tu-guia-de-compra-definitiva",
+  "audio-technica-at-lp60x-analisis-opinion",
+  "audio-technica-at-lp120xusb-analisis-opinion",
+  "sony-ps-lx310bt-tocadiscos-bluetooth-analisis",
+  "descubre-el-tocadiscos-de-vinilo-marshall-calidad-y-estilo-en-uno-solo",
+  "guia-completa-que-tener-en-cuenta-al-comprar-un-tocadiscos",
+  "disco-de-vinilo-vs-disco-de-acetato-cual-es-la-diferencia",
+  "como-se-llamaba-antiguamente-al-tocadiscos-descubre-la-historia",
+  "como-saber-cuando-cambiar-la-pua-de-un-tocadiscos-consejos-y-senales",
+  "conecta-tu-tocadiscos-facilmente-como-se-conecta-un-tocadiscos",
+  "edifier-r1280db-mejores-altavoces-para-tocadiscos",
+  "audio-technica-at-lp60x-vs-sony-ps-lx310bt-comparativa",
+  "victrola-6-en-1-tocadiscos-madera-vintage-analisis",
   "cuando-dejaron-de-usarse-los-discos-de-vinilo-un-viaje-en-el-tiempo",
   "encuentra-el-tocadiscos-perfecto-en-el-corte-ingles",
   "encuentra-el-mejor-tocadiscos-de-vinilo-en-liverpool-guia-de-compra-definitiva",
-  "explorando-la-nostalgia-como-se-llaman-las-maquinas-tocadiscos",
-  "guia-completa-que-tener-en-cuenta-al-comprar-un-tocadiscos",
-  "descubre-el-encanto-retro-con-un-tocadiscos-crosley",
-  "tocadiscos-bluetooth-combina-nostalgia-y-tecnologia-en-un-solo-dispositivo",
-  "encuentra-los-mejores-altavoces-para-tu-tocadiscos-calidad-de-sonido-inigualable",
-  "como-saber-cuando-cambiar-la-pua-de-un-tocadiscos-consejos-y-senales",
-  "descubre-la-aguja-perfecta-como-saber-que-aguja-comprar-para-tocadiscos",
-  "el-arte-de-cuidar-un-tocadiscos-consejos-y-trucos",
-  "conecta-tu-tocadiscos-facilmente-como-se-conecta-un-tocadiscos",
 ];
 
 export function getFeaturedTurntableGuides(limit = 6): Post[] {
@@ -140,12 +173,15 @@ export function getRelatedPosts(currentPost: Post, limit = 4): Post[] {
     allInCat.findIndex((p) => p.id === currentPost.id)
   );
   const sameCategory = allInCat.filter((p) => p.id !== currentPost.id);
-  // Prioritize Top SEO posts within the same category first, then sequential neighbors
-  const topInCat = sameCategory.filter((p) => p.isTopSeo);
-  const regularInCat = sameCategory.filter((p) => !p.isTopSeo);
+  // Prioritize indexable Top SEO posts first, then other indexable posts, then fallback
+  const topInCat = sameCategory.filter((p) => p.isTopSeo && !p.noindex);
+  const indexableInCat = sameCategory.filter((p) => !p.isTopSeo && !p.noindex);
+  const regularInCat =
+    indexableInCat.length >= limit
+      ? indexableInCat
+      : [...indexableInCat, ...sameCategory.filter((p) => p.noindex)];
   const combined = [...topInCat, ...regularInCat];
   if (combined.length >= limit) {
-    // Pick a deterministic slice based on sequential currentIdx so internal links cover 100% of all 1,895 posts
     const result: Post[] = [];
     if (topInCat.length > 0) {
       result.push(topInCat[currentIdx % topInCat.length]);
@@ -200,10 +236,19 @@ export function getContextualRelatedPosts(currentPost: Post, limit = 3): Post[] 
     }
   }
 
-  // 2. Fallback to same category posts with different offset than sidebar relatedPosts
-  const sameCat = posts.filter(
-    (p) => p.id !== currentPost.id && p.category === currentPost.category
+  // 2. Fallback to indexable same-category posts first
+  const sameCatIndexable = posts.filter(
+    (p) =>
+      p.id !== currentPost.id &&
+      p.category === currentPost.category &&
+      !p.noindex
   );
+  const sameCat =
+    sameCatIndexable.length >= limit
+      ? sameCatIndexable
+      : posts.filter(
+          (p) => p.id !== currentPost.id && p.category === currentPost.category
+        );
   if (sameCat.length > 0) {
     const offset = (currentPost.id * 7) % sameCat.length;
     for (let i = 0; i < sameCat.length && result.length < limit; i++) {

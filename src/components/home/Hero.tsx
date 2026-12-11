@@ -297,7 +297,7 @@ export default function Hero({
             {/* Sello circular giratorio SVG */}
             <div
               className="price-badge right-0 top-0 sm:right-2 sm:top-1"
-              aria-label="1,895 artículos sobre tocadiscos, vinilos y música"
+              aria-label={`${totalPosts.toLocaleString("es-ES")} artículos sobre tocadiscos, vinilos y música`}
             >
               <svg viewBox="0 0 124 124" aria-hidden>
                 <defs>

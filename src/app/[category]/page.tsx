@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
@@ -10,6 +11,7 @@ import {
   getCategoryBySlug,
   getPostBySlug,
   getPostsByCategory,
+  getRedirectDestination,
   getPostUrl,
   getImageUrl,
   SITE_NAME,
@@ -65,17 +67,24 @@ export default async function CategoryPage({ params }: { params: Params }) {
     if (matchingPost) {
       permanentRedirect(getPostUrl(matchingPost));
     }
+    const redirectDest = getRedirectDestination("", categorySlug);
+    if (redirectDest) {
+      permanentRedirect(redirectDest);
+    }
     notFound();
   }
 
   const posts = getPostsByCategory(categorySlug);
   const allCategories = getAllCategories().filter((c) => c.count > 1);
 
-  // Prioritize Top SEO posts at the top of the category page
+  // Prioritize indexable Top SEO posts, then other indexable posts, then noindex archive
   const sortedPosts = [
-    ...posts.filter((p) => p.isTopSeo),
-    ...posts.filter((p) => !p.isTopSeo),
+    ...posts.filter((p) => p.isTopSeo && !p.noindex),
+    ...posts.filter((p) => !p.isTopSeo && !p.noindex),
+    ...posts.filter((p) => p.noindex),
   ];
+
+  const topIndexable = sortedPosts.filter((p) => !p.noindex).slice(0, 10);
 
   const breadcrumbItems = [
     { label: "Inicio", href: "/" },
@@ -89,6 +98,16 @@ export default async function CategoryPage({ params }: { params: Params }) {
     description: category.description,
     url: `${SITE_URL}/${category.slug}/`,
     inLanguage: "es",
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: topIndexable.length,
+      itemListElement: topIndexable.map((post, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: post.title,
+        url: `${SITE_URL}${getPostUrl(post)}`,
+      })),
+    },
   };
 
   return (
@@ -139,18 +158,21 @@ export default async function CategoryPage({ params }: { params: Params }) {
           <AdBanner className="mb-10" />
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedPosts.map((post) => (
+            {sortedPosts.map((post, idx) => (
               <Link
                 key={post.id}
                 href={getPostUrl(post)}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition-all duration-300 hover:shadow-xl hover:border-primary/40 hover:-translate-y-1"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-stone-100 relative">
-                  <img
+                  <Image
                     src={getImageUrl(post.featuredImageUrl)}
                     alt={post.title}
+                    width={640}
+                    height={360}
+                    priority={idx < 3}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
                   />
                   {post.isTopSeo && (
                     <span className="absolute top-3 right-3 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-stone-950 shadow">

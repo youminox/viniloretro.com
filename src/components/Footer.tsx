@@ -1,50 +1,53 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/data";
+import { getAllCategories, getAllPosts, SITE_NAME } from "@/lib/data";
 
 const TOP_SEO_FOOTER_LINKS = [
+  {
+    href: "/resenas/los-mejores-tocadiscos-de-vinilo-en-amazon-tu-guia-de-compra-definitiva/",
+    label: "7 Mejores Tocadiscos de Vinilo Calidad-Precio",
+  },
+  {
+    href: "/resenas/audio-technica-at-lp60x-analisis-opinion/",
+    label: "Audio-Technica AT-LP60X: Análisis y Opinión",
+  },
+  {
+    href: "/resenas/descubre-el-tocadiscos-de-vinilo-marshall-calidad-y-estilo-en-uno-solo/",
+    label: "Tocadiscos para Altavoz Marshall: Guía y Setup",
+  },
+  {
+    href: "/curiosidades/disco-de-vinilo-vs-disco-de-acetato-cual-es-la-diferencia/",
+    label: "¿Disco de Vinilo o Acetato? 5 Diferencias Clave",
+  },
+  {
+    href: "/curiosidades/como-se-llamaba-antiguamente-al-tocadiscos-descubre-la-historia/",
+    label: "¿Cómo se Llamaba el Tocadiscos Antiguo? 7 Nombres",
+  },
   {
     href: "/curiosidades/cuando-dejaron-de-usarse-los-discos-de-vinilo-un-viaje-en-el-tiempo/",
     label: "¿Cuándo dejaron de usarse los discos de vinilo?",
   },
   {
-    href: "/resenas/encuentra-el-tocadiscos-perfecto-en-el-corte-ingles/",
-    label: "Tocadiscos en El Corte Inglés: Guía de Compra",
-  },
-  {
-    href: "/resenas/encuentra-el-mejor-tocadiscos-de-vinilo-en-liverpool-guia-de-compra-definitiva/",
-    label: "Mejor Tocadiscos de Vinilo en Liverpool",
-  },
-  {
-    href: "/curiosidades/explorando-la-nostalgia-como-se-llaman-las-maquinas-tocadiscos/",
-    label: "¿Cómo se llaman las máquinas tocadiscos?",
-  },
-  {
     href: "/decada-80/cantantes-de-pop-en-los-anos-80-en-argentina/",
-    label: "Cantantes de Pop de los Años 80 en Argentina",
+    label: "15 Cantantes y Bandas de Pop Argentino de los 80",
   },
   {
-    href: "/decada-90/cantantes-representativos-de-los-90-en-brasil/",
-    label: "Cantantes Representativos de los 90 en Brasil",
+    href: "/decada-80/cantantes-de-balada-en-los-decada-de-los-80-en-brasil/",
+    label: "15 Cantantes Brasileños de los 80 Famosos",
   },
   {
-    href: "/decada-80/cantantes-de-pop-en-los-anos-80-en-italia/",
-    label: "Cantantes de Pop en los Años 80 en Italia",
+    href: "/decada-90/cantantes-de-los-90-nacidos-en-italia/",
+    label: "15 Cantantes Italianos de los 90 Más Famosos",
   },
   {
-    href: "/cantantes-de-opera/principales-exponentes-de-la-opera-en-italia/",
-    label: "Principales Exponentes de la Ópera en Italia",
-  },
-  {
-    href: "/decada-90/cantantes-de-los-90-nacidos-en-espana/",
-    label: "Top Cantantes de los 90 Nacidos en España",
-  },
-  {
-    href: "/decada-90/solistas-femeninas-de-los-90-chile/",
-    label: "Solistas Femeninas de los 90 en Chile",
+    href: "/decada-90/cantantes-de-los-90-que-hicieron-historia-en-puerto-rico/",
+    label: "12 Cantantes Puertorriqueños de los 90",
   },
 ];
 
 export default function Footer() {
+  const categories = getAllCategories();
+  const countMap = new Map(categories.map((c) => [c.slug, c.count]));
+  const totalPosts = getAllPosts().length;
   return (
     <footer className="border-t border-stone-800 bg-stone-950 text-stone-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -96,7 +99,7 @@ export default function Footer() {
                   href="/resenas/"
                   className="hover:text-white transition-colors"
                 >
-                  Reseñas de Tocadiscos (33)
+                  Reseñas de Tocadiscos ({countMap.get("resenas") || 0})
                 </Link>
               </li>
               <li>
@@ -104,7 +107,7 @@ export default function Footer() {
                   href="/curiosidades/"
                   className="hover:text-white transition-colors"
                 >
-                  Guías, Agujas y Curiosidades (62)
+                  Guías, Agujas y Curiosidades ({countMap.get("curiosidades") || 0})
                 </Link>
               </li>
               <li>
@@ -112,7 +115,7 @@ export default function Footer() {
                   href="/decada-50/"
                   className="hover:text-white transition-colors"
                 >
-                  Música de la Década de los 50 (600)
+                  Música de la Década de los 50 ({countMap.get("decada-50") || 0})
                 </Link>
               </li>
               <li>
@@ -120,7 +123,7 @@ export default function Footer() {
                   href="/decada-60/"
                   className="hover:text-white transition-colors"
                 >
-                  Música de la Década de los 60 (255)
+                  Música de la Década de los 60 ({countMap.get("decada-60") || 0})
                 </Link>
               </li>
               <li>
@@ -128,7 +131,7 @@ export default function Footer() {
                   href="/decada-70/"
                   className="hover:text-white transition-colors"
                 >
-                  Música de la Década de los 70 (235)
+                  Música de la Década de los 70 ({countMap.get("decada-70") || 0})
                 </Link>
               </li>
               <li>
@@ -136,7 +139,7 @@ export default function Footer() {
                   href="/decada-80/"
                   className="hover:text-white transition-colors"
                 >
-                  Música de la Década de los 80 (208)
+                  Música de la Década de los 80 ({countMap.get("decada-80") || 0})
                 </Link>
               </li>
               <li>
@@ -144,7 +147,7 @@ export default function Footer() {
                   href="/decada-90/"
                   className="hover:text-white transition-colors"
                 >
-                  Música de la Década de los 90 (243)
+                  Música de la Década de los 90 ({countMap.get("decada-90") || 0})
                 </Link>
               </li>
               <li>
@@ -152,7 +155,7 @@ export default function Footer() {
                   href="/cantantes-de-opera/"
                   className="hover:text-white transition-colors"
                 >
-                  Cantantes de Ópera (258)
+                  Cantantes de Ópera ({countMap.get("cantantes-de-opera") || 0})
                 </Link>
               </li>
               <li>
@@ -160,7 +163,7 @@ export default function Footer() {
                   href="/mapa-del-sitio/"
                   className="font-semibold text-amber-400 hover:text-amber-300 transition-colors"
                 >
-                  Mapa del Sitio (1,895 Guías)
+                  Mapa del Sitio ({totalPosts.toLocaleString("es-ES")} Guías)
                 </Link>
               </li>
             </ul>

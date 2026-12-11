@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import postRedirects from "./data/redirects.json";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -25,6 +26,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Legacy WordPress Sitemaps & Sub-Sitemaps -> Next.js Sitemap
+      {
+        source: "/wp-sitemap.xml",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
+      {
+        source: "/wp-sitemap.xml/",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
       {
         source: "/wp-sitemap/:path*",
         destination: "/sitemap.xml",
@@ -325,6 +336,21 @@ const nextConfig: NextConfig = {
         destination: "/curiosidades/",
         permanent: true,
       },
+      // 2026 SEO Consolidation & Hallucination Cleanup 301 Redirects
+      ...(postRedirects as { source: string; destination: string }[]).flatMap(
+        (r) => {
+          const withSlash = r.source.endsWith("/") ? r.source : `${r.source}/`;
+          const withoutSlash = withSlash.replace(/\/$/, "");
+          return [
+            { source: withSlash, destination: r.destination, permanent: true },
+            {
+              source: withoutSlash,
+              destination: r.destination,
+              permanent: true,
+            },
+          ];
+        }
+      ),
     ];
   },
 };

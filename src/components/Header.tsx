@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { openChat } from "@/lib/chat-constants";
+import categoriesData from "../../data/categories.json";
 
 interface SearchIndexItem {
   t: string;
@@ -12,12 +13,22 @@ interface SearchIndexItem {
   r: string;
 }
 
+const catCountMap = new Map(
+  (categoriesData as { slug: string; count: number }[]).map((c) => [
+    c.slug,
+    c.count,
+  ])
+);
+const TOTAL_GUIDES = (
+  categoriesData as { slug: string; count: number }[]
+).reduce((acc, c) => acc + c.count, 0);
+
 const DECADE_LINKS = [
-  { slug: "decada-50", label: "Años 50", count: 600 },
-  { slug: "decada-60", label: "Años 60", count: 255 },
-  { slug: "decada-70", label: "Años 70", count: 235 },
-  { slug: "decada-80", label: "Años 80", count: 208 },
-  { slug: "decada-90", label: "Años 90", count: 243 },
+  { slug: "decada-50", label: "Años 50", count: catCountMap.get("decada-50") || 0 },
+  { slug: "decada-60", label: "Años 60", count: catCountMap.get("decada-60") || 0 },
+  { slug: "decada-70", label: "Años 70", count: catCountMap.get("decada-70") || 0 },
+  { slug: "decada-80", label: "Años 80", count: catCountMap.get("decada-80") || 0 },
+  { slug: "decada-90", label: "Años 90", count: catCountMap.get("decada-90") || 0 },
 ];
 
 export default function Header() {
@@ -117,17 +128,18 @@ export default function Header() {
             Guías y Agujas
           </Link>
 
-          {/* Decades Dropdown */}
-          <div className="relative" ref={dropdownRef}>
+          {/* Decades Dropdown (Always in SSR DOM for Googlebot crawlability) */}
+          <div className="relative group/decades" ref={dropdownRef}>
             <button
               type="button"
               onClick={() => setDecadesOpen((v) => !v)}
+              aria-expanded={decadesOpen}
               className="inline-flex items-center gap-1 hover:text-primary transition-colors cursor-pointer py-2"
             >
               Décadas Musicales
               <svg
                 className={`h-4 w-4 transition-transform ${
-                  decadesOpen ? "rotate-180" : ""
+                  decadesOpen ? "rotate-180" : "group-hover/decades:rotate-180"
                 }`}
                 fill="none"
                 viewBox="0 0 24 24"
@@ -142,8 +154,14 @@ export default function Header() {
               </svg>
             </button>
 
-            {decadesOpen && (
-              <div className="absolute left-0 mt-2 w-60 rounded-2xl border border-stone-200 bg-white p-2 shadow-xl">
+            <div
+              className={`absolute left-0 top-full pt-2 w-60 z-50 transition-all duration-150 ${
+                decadesOpen
+                  ? "visible opacity-100 translate-y-0"
+                  : "invisible opacity-0 -translate-y-1 pointer-events-none group-hover/decades:visible group-hover/decades:opacity-100 group-hover/decades:translate-y-0 group-hover/decades:pointer-events-auto"
+              }`}
+            >
+              <div className="rounded-2xl border border-stone-200 bg-white p-2 shadow-xl">
                 {DECADE_LINKS.map((d) => (
                   <Link
                     key={d.slug}
@@ -158,7 +176,7 @@ export default function Header() {
                   </Link>
                 ))}
               </div>
-            )}
+            </div>
           </div>
 
           <Link
@@ -204,7 +222,9 @@ export default function Header() {
                 d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
               />
             </svg>
-            <span className="hidden sm:inline">Buscar en 1,895 guías...</span>
+            <span className="hidden sm:inline">
+              Buscar en {TOTAL_GUIDES.toLocaleString("es-ES")} guías...
+            </span>
           </button>
 
           <button
@@ -297,51 +317,60 @@ export default function Header() {
         </div>
       )}
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-stone-200 bg-white px-4 py-5 space-y-3 shadow-lg">
-          <div className="grid grid-cols-2 gap-2">
+      {/* Mobile Navigation Drawer (Kept mounted for SSR crawlability) */}
+      <div
+        className={`${
+          mobileOpen ? "block" : "hidden"
+        } lg:hidden border-t border-stone-200 bg-white px-4 py-5 space-y-3 shadow-lg`}
+      >
+        <div className="grid grid-cols-2 gap-2">
+          <Link
+            href="/resenas/"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-xl bg-light-bg px-3.5 py-2.5 text-xs font-bold text-primary-dark"
+          >
+            🎛️ Reseñas de Tocadiscos
+          </Link>
+          <Link
+            href="/curiosidades/"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-xl bg-light-bg px-3.5 py-2.5 text-xs font-bold text-primary-dark"
+          >
+            💿 Guías y Agujas
+          </Link>
+          {DECADE_LINKS.map((d) => (
             <Link
-              href="/resenas/"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-light-bg px-3.5 py-2.5 text-xs font-bold text-primary-dark"
-            >
-              🎛️ Reseñas de Tocadiscos
-            </Link>
-            <Link
-              href="/curiosidades/"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl bg-light-bg px-3.5 py-2.5 text-xs font-bold text-primary-dark"
-            >
-              💿 Guías y Agujas
-            </Link>
-            {DECADE_LINKS.map((d) => (
-              <Link
-                key={d.slug}
-                href={`/${d.slug}/`}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700"
-              >
-                🎵 {d.label} ({d.count})
-              </Link>
-            ))}
-            <Link
-              href="/cantantes-de-opera/"
+              key={d.slug}
+              href={`/${d.slug}/`}
               onClick={() => setMobileOpen(false)}
               className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700"
             >
-              🎭 Cantantes de Ópera
+              🎵 {d.label} ({d.count})
             </Link>
-            <Link
-              href="/hola-hablamos/"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700"
-            >
-              👋 Sobre Charlie Lingán
-            </Link>
-          </div>
+          ))}
+          <Link
+            href="/cantantes-de-opera/"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700"
+          >
+            🎭 Cantantes de Ópera
+          </Link>
+          <Link
+            href="/mapa-del-sitio/"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700"
+          >
+            🗺️ Mapa del Sitio
+          </Link>
+          <Link
+            href="/hola-hablamos/"
+            onClick={() => setMobileOpen(false)}
+            className="rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700"
+          >
+            👋 Sobre Charlie Lingán
+          </Link>
         </div>
-      )}
+      </div>
     </header>
   );
 }

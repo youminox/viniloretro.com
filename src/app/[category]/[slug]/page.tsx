@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
@@ -11,17 +12,28 @@ import {
   getAllPosts,
   getPostBySlug,
   getCategoryBySlug,
+  getRedirectDestination,
   getRelatedPosts,
   getAdjacentPosts,
   getContextualRelatedPosts,
   getFeaturedTurntableGuides,
-  getTopSeoPosts,
   getPostUrl,
   getImageUrl,
   generateExcerpt,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/data";
+
+const LA_RAZON_POWER_SLUGS = [
+  "los-mejores-tocadiscos-de-vinilo-en-amazon-tu-guia-de-compra-definitiva",
+  "guia-completa-que-tener-en-cuenta-al-comprar-un-tocadiscos",
+  "disco-de-vinilo-vs-disco-de-acetato-cual-es-la-diferencia",
+  "como-se-llamaba-antiguamente-al-tocadiscos-descubre-la-historia",
+  "descubre-el-tocadiscos-de-vinilo-marshall-calidad-y-estilo-en-uno-solo",
+  "audio-technica-at-lp60x-analisis-opinion",
+  "audio-technica-at-lp120xusb-analisis-opinion",
+  "sony-ps-lx310bt-tocadiscos-bluetooth-analisis",
+];
 
 type Params = Promise<{ category: string; slug: string }>;
 
@@ -47,15 +59,29 @@ export async function generateMetadata({
   const description = post.excerpt || generateExcerpt(post.content, 158);
   const absoluteImageUrl = `${SITE_URL}${getImageUrl(post.featuredImageUrl)}`;
   const canonicalUrl = `${SITE_URL}/${post.category}/${post.slug}/`;
+  const titleConfig =
+    post.title.length > 45 ? { absolute: post.title } : post.title;
 
   return {
-    title: post.title,
+    title: titleConfig,
     description,
+    ...(post.noindex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: {
+              index: false,
+              follow: true,
+            },
+          },
+        }
+      : {}),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${post.title} | ${SITE_NAME}`,
+      title: post.title,
       description,
       url: canonicalUrl,
       type: "article",
@@ -153,6 +179,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const post = getPostBySlug(slug);
 
   if (!post) {
+    const redirectDest = getRedirectDestination(categorySlug, slug);
+    if (redirectDest) {
+      permanentRedirect(redirectDest);
+    }
     const validCat = getCategoryBySlug(categorySlug);
     if (validCat) {
       permanentRedirect(`/${categorySlug}/`);
@@ -171,7 +201,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const turntableGuides = getFeaturedTurntableGuides(5).filter(
     (p) => p.id !== post.id
   );
-  const topSeoPosts = getTopSeoPosts(10).filter((p) => p.id !== post.id);
+  const powerHubPosts = LA_RAZON_POWER_SLUGS.map((s) => getPostBySlug(s)).filter(
+    (p): p is NonNullable<typeof p> => p !== undefined && p.id !== post.id
+  );
 
   const isTurntableArticle =
     post.category === "resenas" || post.category === "curiosidades";
@@ -197,7 +229,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
   const absoluteImageUrl = `${SITE_URL}${getImageUrl(post.featuredImageUrl)}`;
   const canonicalUrl = `${SITE_URL}/${post.category}/${post.slug}/`;
-  const freshIsoDate = new Date().toISOString().split("T")[0];
+  const publishedIso = (post.date || "2025-04-25").split(" ")[0];
+  const modifiedIso = (post.modified || post.date || publishedIso).split(" ")[0];
 
   const blogPostingSchema = {
     "@context": "https://schema.org",
@@ -205,8 +238,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
     headline: post.title,
     description: post.excerpt || generateExcerpt(post.content, 160),
     image: absoluteImageUrl,
-    datePublished: post.date.split(" ")[0] || freshIsoDate,
-    dateModified: freshIsoDate,
+    datePublished: publishedIso,
+    dateModified: modifiedIso,
     inLanguage: "es",
     author: {
       "@type": "Person",
@@ -223,6 +256,23 @@ export default async function ArticlePage({ params }: { params: Params }) {
       "@id": canonicalUrl,
     },
   };
+
+  const commercialItemListSchema =
+    post.category === "resenas"
+      ? {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: post.title,
+          itemListOrder: "https://schema.org/ItemListOrderAscending",
+          numberOfItems: amazonContext.products.length,
+          itemListElement: amazonContext.products.map((prod, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: prod.title,
+            description: prod.subtitle,
+          })),
+        }
+      : null;
 
   const faqSchema =
     faqPairs.length > 0
@@ -254,6 +304,14 @@ export default async function ArticlePage({ params }: { params: Params }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(faqSchema),
+          }}
+        />
+      )}
+      {commercialItemListSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(commercialItemListSchema),
           }}
         />
       )}
@@ -310,45 +368,50 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 {post.title}
               </h1>
 
-              {/* Featured Image — Dinamica.pe rounded-2xl shadow-md */}
+              {/* Featured Image — Optimized via next/image with LCP priority */}
               {post.featuredImageUrl && (
-                <div className="mt-8 overflow-hidden rounded-2xl border border-stone-100 shadow-md">
-                  <img
+                <div className="mt-6 overflow-hidden rounded-2xl border border-stone-100 shadow-md">
+                  <Image
                     src={getImageUrl(post.featuredImageUrl)}
                     alt={post.title}
-                    className="w-full max-h-[430px] object-cover"
+                    width={1200}
+                    height={675}
+                    priority
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    className="w-full max-h-[420px] object-cover"
                   />
                 </div>
               )}
 
-              {/* Above-the-fold AdSense Banner */}
-              <AdBanner className="my-8" />
-
-              {/* Automatic Table of Contents (TOC) & AI Overview Summary */}
+              {/* Compact Collapsible Table of Contents (Keeps paragraph 1 above the fold on mobile) */}
               {toc.length >= 2 && (
-                <nav
-                  aria-label="Tabla de contenidos"
-                  className="my-8 rounded-2xl border border-stone-200 bg-light-bg/80 p-6"
-                >
-                  <p className="text-sm font-extrabold uppercase tracking-wider text-primary-dark mb-3 flex items-center gap-2">
-                    <span>💿</span> Puntos clave y contenido de esta guía
-                  </p>
-                  <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
-                    {toc.map((item, idx) => (
-                      <li key={item.id} className="truncate">
-                        <a
-                          href={`#${item.id}`}
-                          className="text-stone-700 hover:text-primary font-medium transition-colors"
-                        >
-                          <span className="font-bold text-primary mr-1.5">
-                            {idx + 1}.
-                          </span>
-                          {item.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
+                <details className="my-6 rounded-2xl border border-stone-200 bg-light-bg/80 p-5 group">
+                  <summary className="cursor-pointer list-none flex items-center justify-between text-sm font-extrabold uppercase tracking-wider text-primary-dark">
+                    <span className="flex items-center gap-2">
+                      <span>💿</span> Índice de esta guía ({toc.length} secciones)
+                    </span>
+                    <span className="text-xs font-bold text-primary group-open:rotate-180 transition-transform">
+                      ▼
+                    </span>
+                  </summary>
+                  <nav aria-label="Tabla de contenidos" className="mt-4">
+                    <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+                      {toc.map((item, idx) => (
+                        <li key={item.id} className="truncate">
+                          <a
+                            href={`#${item.id}`}
+                            className="text-stone-700 hover:text-primary font-medium transition-colors"
+                          >
+                            <span className="font-bold text-primary mr-1.5">
+                              {idx + 1}.
+                            </span>
+                            {item.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                </details>
               )}
 
               {/* Content Part 1 */}
@@ -424,7 +487,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                     y guías de compra más consultadas:
                   </p>
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    {topSeoPosts.slice(0, 8).map((tp) => (
+                    {powerHubPosts.slice(0, 8).map((tp) => (
                       <Link
                         key={tp.id}
                         href={getPostUrl(tp)}
@@ -466,11 +529,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
                         href={getPostUrl(guide)}
                         className="group flex gap-3.5 rounded-xl border border-stone-200 bg-white p-3.5 transition hover:border-primary hover:shadow-md"
                       >
-                        <img
+                        <Image
                           src={getImageUrl(guide.featuredImageUrl)}
                           alt={guide.title}
+                          width={160}
+                          height={128}
+                          sizes="80px"
                           className="h-16 w-20 shrink-0 rounded-lg object-cover bg-stone-100"
-                          loading="lazy"
                         />
                         <div className="min-w-0">
                           <h3 className="text-xs sm:text-sm font-bold text-stone-900 group-hover:text-primary transition-colors line-clamp-2">
@@ -521,11 +586,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
               {/* Author Box (E-E-A-T) */}
               <div className="mt-10 rounded-2xl border border-stone-200 bg-stone-50/70 p-6 flex flex-col sm:flex-row items-center gap-5">
-                <img
+                <Image
                   src="/images/charlie-lingan.jpg"
                   alt="Charlie Lingán"
+                  width={80}
+                  height={80}
+                  sizes="80px"
                   className="h-20 w-20 rounded-2xl object-cover shrink-0 border border-amber-400 shadow-xs"
-                  loading="lazy"
                 />
                 <div className="text-center sm:text-left">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
@@ -599,11 +666,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
                         className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:shadow-lg hover:border-primary/40"
                       >
                         <div className="aspect-[16/9] overflow-hidden bg-stone-100">
-                          <img
+                          <Image
                             src={getImageUrl(rp.featuredImageUrl)}
                             alt={rp.title}
+                            width={640}
+                            height={360}
+                            sizes="(max-width: 640px) 100vw, 384px"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
                           />
                         </div>
                         <div className="p-5 flex-1 flex flex-col justify-between">
@@ -650,11 +719,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
                           href={getPostUrl(p)}
                           className="group flex gap-3 rounded-xl p-2 transition hover:bg-white"
                         >
-                          <img
+                          <Image
                             src={getImageUrl(p.featuredImageUrl)}
                             alt={p.title}
+                            width={160}
+                            height={128}
+                            sizes="80px"
                             className="h-16 w-20 flex-shrink-0 rounded-lg object-cover bg-stone-200"
-                            loading="lazy"
                           />
                           <div className="min-w-0 flex-1">
                             <h4 className="text-xs font-bold text-stone-900 group-hover:text-primary transition line-clamp-2 leading-snug">

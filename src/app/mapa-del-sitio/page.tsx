@@ -5,16 +5,18 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import {
   getAllCategories,
+  getAllPosts,
   getPostsByCategory,
   getPostUrl,
   SITE_NAME,
   SITE_URL,
 } from "@/lib/data";
 
+const TOTAL_POSTS = getAllPosts().length;
+
 export const metadata: Metadata = {
   title: "Mapa del Sitio e Índice Completo de Guías",
-  description:
-    "Índice general completo con las 1,895 guías de compra de tocadiscos, mantenimiento de agujas, reseñas y enciclopedia musical de los años 50, 60, 70, 80, 90 y ópera.",
+  description: `Índice general completo con las ${TOTAL_POSTS.toLocaleString("es-ES")} guías de compra de tocadiscos, mantenimiento de agujas, reseñas y enciclopedia musical de los años 50 a los 90 y ópera.`,
   alternates: {
     canonical: `${SITE_URL}/mapa-del-sitio/`,
   },
@@ -43,7 +45,8 @@ export default function MapaDelSitioPage() {
               Mapa del Sitio — Todas las Guías y Artículos de {SITE_NAME}
             </h1>
             <p className="mt-2 max-w-3xl text-stone-600 text-sm sm:text-base">
-              Explora el archivo completo de <strong>1,895 artículos</strong>{" "}
+              Explora el archivo completo de{" "}
+              <strong>{TOTAL_POSTS.toLocaleString("es-ES")} artículos</strong>{" "}
               organizados por sección temática y década musical.
             </p>
 
