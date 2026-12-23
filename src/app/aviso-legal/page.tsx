@@ -29,6 +29,23 @@ export default function AvisoLegalPage() {
           <h1 className="mt-6 text-3xl sm:text-4xl font-extrabold text-stone-900">
             Aviso Legal
           </h1>
+          <section className="mt-8 rounded-2xl border border-amber-200 bg-[#fdfaf5] p-6">
+            <h2 className="text-lg font-extrabold text-stone-900">
+              Titularidad oficial del sitio web
+            </h2>
+            <p className="mt-2 text-sm text-stone-700 leading-relaxed">
+              <strong>viniloretro.com</strong> es propiedad de{" "}
+              <strong>CARLOS EDEN LINGAN BORJA</strong> (Charlie Lingan). Correo
+              oficial de contacto y notificaciones legales:{" "}
+              <a
+                href="mailto:info@charlielingan.com"
+                className="font-semibold text-amber-700 underline"
+              >
+                info@charlielingan.com
+              </a>
+              .
+            </p>
+          </section>
           {pageData && (
             <div
               className="article-content mt-8 max-w-none"

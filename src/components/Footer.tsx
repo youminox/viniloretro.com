@@ -76,13 +76,13 @@ export default function Footer() {
               agujas, sonido analógico y la mayor enciclopedia en español sobre
               los cantantes e íconos de los años 50, 60, 70, 80, 90 y la ópera.
             </p>
-            <p className="text-xs text-stone-400">
-              Proyecto editorial dirigido por{" "}
+            <p className="text-xs text-stone-300 leading-relaxed">
+              Esta web es Propiedad de{" "}
               <Link
-                href="/hola-hablamos/"
-                className="font-semibold text-amber-400 hover:underline"
+                href="/carlos-eden-lingan-borja/"
+                className="font-semibold text-amber-400 underline decoration-amber-400/60 underline-offset-4 hover:text-amber-300 transition-colors"
               >
-                Charlie Lingán
+                CARLOS EDEN LINGAN BORJA
               </Link>
               .
             </p>
