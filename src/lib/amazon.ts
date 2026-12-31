@@ -19,6 +19,10 @@ export interface AmazonProductRecommendation {
   /** Search query fallback or primary dynamic vinyl search on Amazon.es */
   queryES: string;
   ctaLabel: string;
+  /** Curated local fallback image while Creators API activates or on US store */
+  fallbackImage?: string;
+  /** Short technical highlights for transactional comparison cards */
+  quickSpecs?: { label: string; value: string }[];
 }
 
 /**
@@ -98,6 +102,12 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP60X turntable",
     queryES: "Audio-Technica AT-LP60X tocadiscos",
     ctaLabel: "Ver precio en Amazon",
+    fallbackImage: "/images/audio-technica-at-lp60x-analisis-opinion.webp",
+    quickSpecs: [
+      { label: "Tracción", value: "Correa 100% Automática" },
+      { label: "Conexión", value: "RCA + Previo Phono" },
+      { label: "Aguja", value: "Diamante ATN3600L" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   AT_LP60XBT: {
@@ -117,6 +127,12 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP60XBT Bluetooth turntable",
     queryES: "Audio-Technica AT-LP60XBT tocadiscos bluetooth",
     ctaLabel: "Ver oferta en Amazon",
+    fallbackImage: "/images/audio-technica-at-lp60x-vs-sony-ps-lx310bt-comparativa.webp",
+    quickSpecs: [
+      { label: "Tracción", value: "Correa 100% Automática" },
+      { label: "Conexión", value: "Bluetooth 5.0 aptX + RCA" },
+      { label: "Aguja", value: "Diamante ATN3600L" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   AT_LP120XUSB: {
@@ -231,6 +247,12 @@ export const CATALOG = {
     queryUS: "Edifier R1280DB Powered Bluetooth Bookshelf Speakers",
     queryES: "Edifier R1280DB altavoces activos tocadiscos",
     ctaLabel: "Ver precio en Amazon",
+    fallbackImage: "/images/edifier-r1280db-mejores-altavoces-para-tocadiscos.webp",
+    quickSpecs: [
+      { label: "Potencia", value: "42W RMS Estéreo" },
+      { label: "Entradas", value: "2x RCA + Bluetooth + Óptica" },
+      { label: "Caja", value: "Madera MDF Antirresonancia" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   NEEDLE_ATN3600L: {

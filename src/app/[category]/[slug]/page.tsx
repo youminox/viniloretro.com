@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdBanner from "@/components/AdBanner";
 import AmazonAffiliateBox from "@/components/AmazonAffiliateBox";
+import AmazonTransactionalPilot from "@/components/AmazonTransactionalPilot";
 import { getContextualAmazonProducts } from "@/lib/amazon";
 import {
   getAllPosts,
@@ -210,6 +211,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const isLaRazonPowerPage =
     post.slug ===
     "cuando-dejaron-de-usarse-los-discos-de-vinilo-un-viaje-en-el-tiempo";
+  const isAmazonCreatorsPilot =
+    post.slug === "audio-technica-at-lp60x-analisis-opinion";
   const amazonContext = getContextualAmazonProducts(
     post.slug,
     post.category,
@@ -383,6 +386,16 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </div>
               )}
 
+              {/* Pilot Top-of-Article Transactional Hero Offer Card */}
+              {isAmazonCreatorsPilot && (
+                <AmazonTransactionalPilot
+                  variant="hero"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
+                />
+              )}
+
               {/* Compact Collapsible Table of Contents (Keeps paragraph 1 above the fold on mobile) */}
               {toc.length >= 2 && (
                 <details className="my-6 rounded-2xl border border-stone-200 bg-light-bg/80 p-5 group">
@@ -421,12 +434,21 @@ export default async function ArticlePage({ params }: { params: Params }) {
               />
 
               {/* Mid-Article High-CTR Mobile Amazon Affiliate Box */}
-              <AmazonAffiliateBox
-                variant="inline"
-                sectionTitle={amazonContext.sectionTitle}
-                sectionSubtitle={amazonContext.sectionSubtitle}
-                products={amazonContext.products}
-              />
+              {isAmazonCreatorsPilot ? (
+                <AmazonTransactionalPilot
+                  variant="inline"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
+                />
+              ) : (
+                <AmazonAffiliateBox
+                  variant="inline"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
+                />
+              )}
 
               {/* Contextual Internal Links Box + In-Article AdSense */}
               {secondHalfContent && (
@@ -465,12 +487,21 @@ export default async function ArticlePage({ params }: { params: Params }) {
               )}
 
               {/* End-of-Article 3-Product Amazon Comparison Showcase */}
-              <AmazonAffiliateBox
-                variant="showcase"
-                sectionTitle={amazonContext.sectionTitle}
-                sectionSubtitle={amazonContext.sectionSubtitle}
-                products={amazonContext.products}
-              />
+              {isAmazonCreatorsPilot ? (
+                <AmazonTransactionalPilot
+                  variant="comparison"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
+                />
+              ) : (
+                <AmazonAffiliateBox
+                  variant="showcase"
+                  sectionTitle={amazonContext.sectionTitle}
+                  sectionSubtitle={amazonContext.sectionSubtitle}
+                  products={amazonContext.products}
+                />
+              )}
 
               {/* Power Page Hub on the La Razón (DR 83) Backlink Target Page */}
               {isLaRazonPowerPage && (
@@ -699,12 +730,21 @@ export default async function ArticlePage({ params }: { params: Params }) {
             <aside className="mt-12 lg:mt-0 lg:w-80 lg:flex-shrink-0">
               <div className="sticky top-24 space-y-8">
                 {/* Sticky Amazon Affiliate Recommendations */}
-                <AmazonAffiliateBox
-                  variant="sidebar"
-                  sectionTitle={amazonContext.sectionTitle}
-                  sectionSubtitle={amazonContext.sectionSubtitle}
-                  products={amazonContext.products}
-                />
+                {isAmazonCreatorsPilot ? (
+                  <AmazonTransactionalPilot
+                    variant="sidebar"
+                    sectionTitle={amazonContext.sectionTitle}
+                    sectionSubtitle={amazonContext.sectionSubtitle}
+                    products={amazonContext.products}
+                  />
+                ) : (
+                  <AmazonAffiliateBox
+                    variant="sidebar"
+                    sectionTitle={amazonContext.sectionTitle}
+                    sectionSubtitle={amazonContext.sectionSubtitle}
+                    products={amazonContext.products}
+                  />
+                )}
 
                 {/* Related Articles Box */}
                 {relatedPosts.length > 0 && (
