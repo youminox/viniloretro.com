@@ -106,8 +106,10 @@ function buildPreviewDemoItems(): Record<string, LiveAmazonItem> {
       asin: "B07N3XJ66N",
       title: "Audio-Technica AT-LP60X — Tocadiscos Automático de Correa Hi-Fi",
       detail_page_url: `https://www.amazon.es/dp/B07N3XJ66N?tag=${AMAZON_TAG_ES}`,
-      image_large_url: "/images/audio-technica-at-lp60x-analisis-opinion.webp",
-      image_medium_url: "/images/audio-technica-at-lp60x-analisis-opinion.webp",
+      image_large_url:
+        "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
+      image_medium_url:
+        "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
       price_amount: 149.0,
       price_currency: "EUR",
       price_display: "149,00 €",
@@ -158,6 +160,15 @@ function buildPreviewDemoItems(): Record<string, LiveAmazonItem> {
       fetched_at: nowIso,
     },
   };
+}
+
+function isProductCutout(src: string): boolean {
+  return (
+    src.includes("media-amazon.com") ||
+    src.includes("ssl-images-amazon.com") ||
+    src.includes("Tocadiscos-de-vinilo-") ||
+    src.includes("Crosley-CR8017B")
+  );
 }
 
 function formatUpdatedTimestamp(iso?: string | null): string {
@@ -362,7 +373,11 @@ export default function AmazonTransactionalPilot({
                   alt={primaryProduct.title}
                   loading="eager"
                   decoding="async"
-                  className="aspect-[4/3] w-full rounded-xl object-cover transition duration-500 group-hover:scale-105"
+                  className={`aspect-[4/3] w-full rounded-xl transition duration-500 group-hover:scale-105 ${
+                    isProductCutout(imageSrc)
+                      ? "object-contain bg-white p-2"
+                      : "object-cover"
+                  }`}
                 />
                 <span className="absolute bottom-3 left-3 rounded-lg bg-stone-950/85 px-2.5 py-1 text-[10px] font-bold text-amber-300 backdrop-blur-xs">
                   ASIN: {region === "ES" ? primaryProduct.asinES : primaryProduct.asinUS}
@@ -503,7 +518,11 @@ export default function AmazonTransactionalPilot({
               alt={primaryProduct.title}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover"
+              className={`h-full w-full ${
+                isProductCutout(imageSrc)
+                  ? "object-contain bg-white p-1"
+                  : "object-cover"
+              }`}
             />
           </a>
 
@@ -620,7 +639,11 @@ export default function AmazonTransactionalPilot({
                     alt={prod.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-14 w-14 shrink-0 rounded-lg object-cover border border-stone-100"
+                    className={`h-14 w-14 shrink-0 rounded-lg border border-stone-100 ${
+                      isProductCutout(imgSrc)
+                        ? "object-contain bg-white p-1"
+                        : "object-cover"
+                    }`}
                   />
                   <div className="min-w-0 flex-1">
                     <span className="inline-block rounded-md bg-amber-100 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-900">
@@ -775,7 +798,11 @@ export default function AmazonTransactionalPilot({
                     alt={product.title}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                    className={`h-full w-full transition duration-500 hover:scale-105 ${
+                      isProductCutout(imgSrc)
+                        ? "object-contain bg-white p-3"
+                        : "object-cover"
+                    }`}
                   />
                   <span
                     className={`absolute top-2.5 left-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold shadow-xs ${

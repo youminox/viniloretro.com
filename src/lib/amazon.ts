@@ -102,7 +102,7 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP60X turntable",
     queryES: "Audio-Technica AT-LP60X tocadiscos",
     ctaLabel: "Ver precio en Amazon",
-    fallbackImage: "/images/audio-technica-at-lp60x-analisis-opinion.webp",
+    fallbackImage: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
     quickSpecs: [
       { label: "Tracción", value: "Correa 100% Automática" },
       { label: "Conexión", value: "RCA + Previo Phono" },
@@ -152,6 +152,12 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP120XUSB turntable",
     queryES: "Audio-Technica AT-LP120XUSB tocadiscos",
     ctaLabel: "Ver precio en Amazon",
+    fallbackImage: "/images/audio-technica-at-lp120xusb-analisis-opinion.webp",
+    quickSpecs: [
+      { label: "Tracción", value: "Directa (Motor Quartz)" },
+      { label: "Conexión", value: "RCA + USB + Phono" },
+      { label: "Aguja", value: "Elíptica AT-VM95E" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   SONY_PSLX310BT: {
@@ -171,6 +177,12 @@ export const CATALOG = {
     queryUS: "Sony PS-LX310BT turntable",
     queryES: "Sony PS-LX310BT tocadiscos bluetooth",
     ctaLabel: "Ver disponibilidad en Amazon",
+    fallbackImage: "/images/sony-ps-lx310bt-tocadiscos-bluetooth-analisis.webp",
+    quickSpecs: [
+      { label: "Tracción", value: "Correa 100% Automática" },
+      { label: "Conexión", value: "Bluetooth + USB + RCA" },
+      { label: "Aguja", value: "Diamante Integrada" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   CROSLEY_CRUISER_PLUS: {
@@ -190,6 +202,12 @@ export const CATALOG = {
     queryUS: "Crosley Cruiser Plus Vintage Turntable",
     queryES: "Crosley Cruiser Plus tocadiscos maletin",
     ctaLabel: "Ver colores y precio en Amazon",
+    fallbackImage: "/images/Crosley-CR8017B-SA-Voyager-Tocadiscos-de-vinilo-portatil.jpg",
+    quickSpecs: [
+      { label: "Formato", value: "Maletín Portátil Retro" },
+      { label: "Conexión", value: "Bluetooth In/Out + Aux" },
+      { label: "Velocidades", value: "33 / 45 / 78 RPM" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   VICTROLA_EMPIRE_6IN1: {
@@ -209,6 +227,12 @@ export const CATALOG = {
     queryUS: "Victrola 6-in-1 Nostalgic Wood Record Player",
     queryES: "Victrola 6-in-1 tocadiscos madera retro",
     ctaLabel: "Ver precio en Amazon",
+    fallbackImage: "/images/Tocadiscos-de-vinilo-de-3-velocidades-con-altavoces-cafe-oscuro.jpg",
+    quickSpecs: [
+      { label: "Formato", value: "6-en-1 (Vinilo/CD/Radio/BT)" },
+      { label: "Altavoces", value: "Estéreo Integrados" },
+      { label: "Acabado", value: "Madera Caoba Vintage" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   MARSHALL_ACTON_III: {

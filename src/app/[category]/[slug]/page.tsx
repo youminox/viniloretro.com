@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdBanner from "@/components/AdBanner";
 import AmazonAffiliateBox from "@/components/AmazonAffiliateBox";
+import AmazonComparisonVariantsLab from "@/components/AmazonComparisonVariantsLab";
 import AmazonTransactionalPilot from "@/components/AmazonTransactionalPilot";
 import { getContextualAmazonProducts } from "@/lib/amazon";
 import {
@@ -370,6 +371,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
               <h1 className="text-3xl font-extrabold leading-tight text-stone-900 sm:text-4xl">
                 {post.title}
               </h1>
+
+              {/* Interactive 5-Variant Comparison Lab (ONLY rendered when ?comparativas=1 or ?variantes=1) */}
+              {isAmazonCreatorsPilot && <AmazonComparisonVariantsLab />}
 
               {/* Featured Image — Optimized via next/image with LCP priority */}
               {post.featuredImageUrl && (
