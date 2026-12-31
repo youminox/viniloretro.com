@@ -17,6 +17,7 @@ import VinylCounters, { type CounterItem } from "@/components/home/VinylCounters
 import DayNightSlider from "@/components/home/DayNightSlider";
 import MomentsCarousel, { type Moment } from "@/components/home/MomentsCarousel";
 import SetupBudgetBlock, { type SetupOption } from "@/components/home/SetupBudgetBlock";
+import HomeAmazonShowcase from "@/components/home/HomeAmazonShowcase";
 import {
   getAllPosts,
   getFeaturedTurntableGuides,
@@ -860,6 +861,10 @@ export default function HomePage() {
 
           <div data-reveal>
             <SetupBudgetBlock options={setupOptions} />
+          </div>
+
+          <div className="mt-14" data-reveal>
+            <HomeAmazonShowcase />
           </div>
 
           <div className="mt-14" data-reveal>

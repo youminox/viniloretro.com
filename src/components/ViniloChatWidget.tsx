@@ -8,6 +8,7 @@ import {
   type FormEvent,
 } from "react";
 import { CHAT_ENDPOINT, OPEN_CHAT_EVENT } from "@/lib/chat-constants";
+import { AmazonStoreRegion, detectUserAmazonRegion } from "@/lib/amazon";
 
 const STORAGE_VISITOR_KEY = "vr_chat_visitor_v1";
 const STORAGE_SESSION_KEY = "vr_chat_session_v1";
@@ -24,11 +25,29 @@ export interface ChatArticleCard {
   excerpt: string;
 }
 
+export interface ChatProductCard {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  asin?: string;
+  priceDisplay: string | null;
+  listPriceDisplay: string | null;
+  savingsPercentage: number | null;
+  inStock: boolean;
+  isOutOfStock?: boolean;
+  urlES: string;
+  urlUS: string;
+  ctaLabel: string;
+}
+
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
   recommendedArticles?: ChatArticleCard[];
+  recommendedProducts?: ChatProductCard[];
   suggestedOptions?: string[];
   createdAt: string;
 }
@@ -56,12 +75,14 @@ export default function ViniloChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const pendingPromptRef = useRef<string | null>(null);
 
   useEffect(() => {
+    setRegion(detectUserAmazonRegion());
     try {
       let vid = localStorage.getItem(STORAGE_VISITOR_KEY);
       if (!vid) {
@@ -212,6 +233,9 @@ export default function ViniloChatWidget() {
             "Te recomiendo revisar nuestras guías de tocadiscos y décadas musicales en [Vinilo Retro](https://viniloretro.com/curiosidades/).",
           recommendedArticles: Array.isArray(data.recommended_articles)
             ? data.recommended_articles
+            : [],
+          recommendedProducts: Array.isArray(data.recommended_products)
+            ? data.recommended_products
             : [],
           suggestedOptions: Array.isArray(data.suggested_options)
             ? data.suggested_options
@@ -464,6 +488,108 @@ export default function ViniloChatWidget() {
                       <div className="rounded-2xl rounded-tl-sm bg-white border border-[#e7dacb] p-3.5 text-[13.5px] text-[#291d16] shadow-sm">
                         {renderFormattedContent(msg.content)}
                       </div>
+
+                      {/* Recommended Amazon Product Cards (Creators API + Hybrid Mode) */}
+                      {msg.recommendedProducts &&
+                        msg.recommendedProducts.length > 0 && (
+                          <div className="space-y-2">
+                            {msg.recommendedProducts.map((prod) => {
+                              const targetUrl =
+                                region === "ES" ? prod.urlES : prod.urlUS;
+                              const storeLabel =
+                                region === "ES" ? "Amazon.es" : "Amazon.com";
+                              const hasLivePrice =
+                                region === "ES" && Boolean(prod.priceDisplay);
+                              const imgSrc = prod.image.startsWith("http")
+                                ? prod.image.replace(
+                                    /^https?:\/\/(www\.)?viniloretro\.com/i,
+                                    ""
+                                  )
+                                : prod.image;
+                              const isCutout =
+                                imgSrc.includes("media-amazon.com") ||
+                                imgSrc.includes("Tocadiscos-de-vinilo-") ||
+                                imgSrc.includes("Crosley-CR8017B");
+
+                              return (
+                                <div
+                                  key={prod.id}
+                                  className="rounded-2xl bg-gradient-to-br from-[#fffdf8] to-[#fdf3e0] border-2 border-amber-400/80 p-3 shadow-sm"
+                                >
+                                  <div className="flex items-center gap-3">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img
+                                      src={imgSrc}
+                                      alt={prod.title}
+                                      className={`w-16 h-16 rounded-xl bg-white shrink-0 border border-amber-200 ${
+                                        isCutout
+                                          ? "object-contain p-1"
+                                          : "object-cover"
+                                      }`}
+                                      loading="lazy"
+                                    />
+                                    <div className="min-w-0 flex-1">
+                                      <div className="flex flex-wrap items-center gap-1">
+                                        <span className="inline-block rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
+                                          {prod.badge}
+                                        </span>
+                                        {hasLivePrice &&
+                                          prod.savingsPercentage &&
+                                          prod.savingsPercentage > 0 && (
+                                            <span className="inline-block rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+                                              -{prod.savingsPercentage}%
+                                            </span>
+                                          )}
+                                      </div>
+                                      <h4 className="mt-0.5 font-extrabold text-xs text-[#1c130e] line-clamp-2 leading-snug">
+                                        {prod.title}
+                                      </h4>
+                                      {hasLivePrice ? (
+                                        <div className="mt-1 flex items-baseline gap-1.5">
+                                          <span className="text-sm font-black text-stone-950">
+                                            {prod.priceDisplay}
+                                          </span>
+                                          {prod.listPriceDisplay && (
+                                            <span className="text-[10px] text-stone-400 line-through">
+                                              {prod.listPriceDisplay}
+                                            </span>
+                                          )}
+                                          <span className="text-[10px] font-bold text-emerald-700">
+                                            · En stock
+                                          </span>
+                                        </div>
+                                      ) : (
+                                        <span className="mt-1 block text-[10px] font-bold text-emerald-800">
+                                          ✓ Disponible hoy en {storeLabel}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <a
+                                    href={targetUrl}
+                                    target="_blank"
+                                    rel="nofollow sponsored noopener noreferrer"
+                                    onClick={() =>
+                                      trackArticleClick(targetUrl, {
+                                        slug: prod.id,
+                                        title: prod.title,
+                                        category: "amazon",
+                                      })
+                                    }
+                                    className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-extrabold text-xs py-2 px-3 transition-colors shadow-xs"
+                                  >
+                                    <span>
+                                      {hasLivePrice
+                                        ? `Ver oferta en ${storeLabel}`
+                                        : `${prod.ctaLabel.replace(/Amazon/i, storeLabel)}`}
+                                    </span>
+                                    <span aria-hidden="true">→</span>
+                                  </a>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )}
 
                       {/* Recommended Article Cards */}
                       {msg.recommendedArticles &&

@@ -6,10 +6,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import AdBanner from "@/components/AdBanner";
-import AmazonAffiliateBox from "@/components/AmazonAffiliateBox";
+import AmazonCreatorsBlocks from "@/components/AmazonCreatorsBlocks";
 import AmazonComparisonVariantsLab from "@/components/AmazonComparisonVariantsLab";
-import AmazonTransactionalPilot from "@/components/AmazonTransactionalPilot";
-import { getContextualAmazonProducts } from "@/lib/amazon";
+import { getArticleAmazonBlueprint } from "@/lib/amazon";
 import {
   getAllPosts,
   getPostBySlug,
@@ -214,7 +213,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
     "cuando-dejaron-de-usarse-los-discos-de-vinilo-un-viaje-en-el-tiempo";
   const isAmazonCreatorsPilot =
     post.slug === "audio-technica-at-lp60x-analisis-opinion";
-  const amazonContext = getContextualAmazonProducts(
+  const amazonBlueprint = getArticleAmazonBlueprint(
     post.slug,
     post.category,
     post.title
@@ -268,8 +267,8 @@ export default async function ArticlePage({ params }: { params: Params }) {
           "@type": "ItemList",
           name: post.title,
           itemListOrder: "https://schema.org/ItemListOrderAscending",
-          numberOfItems: amazonContext.products.length,
-          itemListElement: amazonContext.products.map((prod, idx) => ({
+          numberOfItems: amazonBlueprint.products.length,
+          itemListElement: amazonBlueprint.products.map((prod, idx) => ({
             "@type": "ListItem",
             position: idx + 1,
             name: prod.title,
@@ -390,15 +389,11 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </div>
               )}
 
-              {/* Pilot Top-of-Article Transactional Hero Offer Card */}
-              {isAmazonCreatorsPilot && (
-                <AmazonTransactionalPilot
-                  variant="hero"
-                  sectionTitle={amazonContext.sectionTitle}
-                  sectionSubtitle={amazonContext.sectionSubtitle}
-                  products={amazonContext.products}
-                />
-              )}
+              {/* Top-of-Article Amazon Creators API Transactional Block (Hero/Ranking/VS) */}
+              <AmazonCreatorsBlocks
+                blueprint={amazonBlueprint}
+                placement="top"
+              />
 
               {/* Compact Collapsible Table of Contents (Keeps paragraph 1 above the fold on mobile) */}
               {toc.length >= 2 && (
@@ -437,22 +432,11 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 dangerouslySetInnerHTML={{ __html: firstHalfContent }}
               />
 
-              {/* Mid-Article High-CTR Mobile Amazon Affiliate Box */}
-              {isAmazonCreatorsPilot ? (
-                <AmazonTransactionalPilot
-                  variant="inline"
-                  sectionTitle={amazonContext.sectionTitle}
-                  sectionSubtitle={amazonContext.sectionSubtitle}
-                  products={amazonContext.products}
-                />
-              ) : (
-                <AmazonAffiliateBox
-                  variant="inline"
-                  sectionTitle={amazonContext.sectionTitle}
-                  sectionSubtitle={amazonContext.sectionSubtitle}
-                  products={amazonContext.products}
-                />
-              )}
+              {/* Mid-Article Amazon Creators API Block (Combo Pack / Contextual Card) */}
+              <AmazonCreatorsBlocks
+                blueprint={amazonBlueprint}
+                placement="mid"
+              />
 
               {/* Contextual Internal Links Box + In-Article AdSense */}
               {secondHalfContent && (
@@ -490,22 +474,11 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </>
               )}
 
-              {/* End-of-Article 3-Product Amazon Comparison Showcase */}
-              {isAmazonCreatorsPilot ? (
-                <AmazonTransactionalPilot
-                  variant="comparison"
-                  sectionTitle={amazonContext.sectionTitle}
-                  sectionSubtitle={amazonContext.sectionSubtitle}
-                  products={amazonContext.products}
-                />
-              ) : (
-                <AmazonAffiliateBox
-                  variant="showcase"
-                  sectionTitle={amazonContext.sectionTitle}
-                  sectionSubtitle={amazonContext.sectionSubtitle}
-                  products={amazonContext.products}
-                />
-              )}
+              {/* End-of-Article Amazon Creators API Showcase (Matrix / Podium / Live Vinyl Search) */}
+              <AmazonCreatorsBlocks
+                blueprint={amazonBlueprint}
+                placement="bottom"
+              />
 
               {/* Power Page Hub on the La Razón (DR 83) Backlink Target Page */}
               {isLaRazonPowerPage && (
@@ -733,22 +706,11 @@ export default async function ArticlePage({ params }: { params: Params }) {
             {/* Sticky Sidebar — Dinamica.pe style */}
             <aside className="mt-12 lg:mt-0 lg:w-80 lg:flex-shrink-0">
               <div className="sticky top-24 space-y-8">
-                {/* Sticky Amazon Affiliate Recommendations */}
-                {isAmazonCreatorsPilot ? (
-                  <AmazonTransactionalPilot
-                    variant="sidebar"
-                    sectionTitle={amazonContext.sectionTitle}
-                    sectionSubtitle={amazonContext.sectionSubtitle}
-                    products={amazonContext.products}
-                  />
-                ) : (
-                  <AmazonAffiliateBox
-                    variant="sidebar"
-                    sectionTitle={amazonContext.sectionTitle}
-                    sectionSubtitle={amazonContext.sectionSubtitle}
-                    products={amazonContext.products}
-                  />
-                )}
+                {/* Sticky Amazon Creators API Sidebar Card */}
+                <AmazonCreatorsBlocks
+                  blueprint={amazonBlueprint}
+                  placement="sidebar"
+                />
 
                 {/* Related Articles Box */}
                 {relatedPosts.length > 0 && (

@@ -1,8 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import OpenChatButton from "@/components/OpenChatButton";
+import {
+  AMAZON_TAG_ES,
+  AmazonProductRecommendation,
+  AmazonStoreRegion,
+  CATALOG,
+  buildAmazonUrl,
+  detectUserAmazonRegion,
+} from "@/lib/amazon";
+
+const AMAZON_PRODUCTS_ENDPOINT =
+  "https://ehwjvuhbimqakvzqbvvg.supabase.co/functions/v1/amazon-products";
+
+const SETUP_RECOMMENDATIONS: Record<
+  string,
+  [AmazonProductRecommendation, AmazonProductRecommendation]
+> = {
+  inicial: [CATALOG.AT_LP60X, CATALOG.EDIFIER_R1280DB],
+  hifi: [CATALOG.AT_LP120XUSB, CATALOG.EDIFIER_R1280DB],
+  coleccionista: [CATALOG.SONY_PSLX310BT, CATALOG.MARSHALL_ACTON_III],
+};
 
 export type SetupOption = {
   key: string;
@@ -31,6 +51,32 @@ export default function SetupBudgetBlock({
 }) {
   const [k, setK] = useState(options[0].key);
   const [hoursPerWeek, setHoursPerWeek] = useState(6);
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
+  const [livePrices, setLivePrices] = useState<
+    Record<string, { price_display?: string | null; detail_page_url?: string | null; image_medium_url?: string | null }>
+  >({});
+
+  useEffect(() => {
+    setRegion(detectUserAmazonRegion());
+    fetch(AMAZON_PRODUCTS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "bundle",
+        country: "ES",
+        partner_tag: AMAZON_TAG_ES,
+        asins: ["B07N3XJ66N", "B0719C132V", "B07N3S4X3P", "B07PBLD4QN", "B0BC27MM5Z"],
+      }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.items) setLivePrices(data.items);
+      })
+      .catch(() => {});
+  }, []);
+
+  const setupGear = SETUP_RECOMMENDATIONS[k] || SETUP_RECOMMENDATIONS.inicial;
+  const storeName = region === "ES" ? "Amazon.es" : "Amazon.com";
 
   const p = options.find((o) => o.key === k) || options[0];
   const hoursPerMonth = Math.round(hoursPerWeek * WEEKS_PER_MONTH);
@@ -101,7 +147,54 @@ export default function SetupBudgetBlock({
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-3">
+          {/* Live Recommended Amazon Gear Strip for Selected Setup */}
+          <div className="mt-5 rounded-2xl border border-amber-300/70 bg-[#fffdf8] p-3.5">
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#b45309] mb-2">
+              🛒 Equipo Real Recomendado en {storeName} para este Setup
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {setupGear.map((gear) => {
+                const live =
+                  region === "ES" && gear.asinES ? livePrices[gear.asinES] : null;
+                const url =
+                  (region === "ES" && live?.detail_page_url) ||
+                  buildAmazonUrl(gear, region);
+                const img =
+                  (region === "ES" && live?.image_medium_url) ||
+                  gear.fallbackImage ||
+                  "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg";
+                return (
+                  <a
+                    key={gear.id}
+                    href={url}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    className="flex items-center gap-2.5 rounded-xl border border-amber-200/80 bg-white p-2 hover:border-amber-500 transition shadow-2xs"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={img}
+                      alt={gear.shortName || gear.title}
+                      loading="lazy"
+                      className="h-11 w-11 shrink-0 rounded-lg object-contain bg-white border border-stone-100 p-0.5"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-extrabold text-stone-900 truncate">
+                        {gear.shortName || gear.title}
+                      </span>
+                      <span className="block text-[10px] font-bold text-emerald-700">
+                        {live?.price_display
+                          ? `${live.price_display} · Ver →`
+                          : `Ver oferta en ${storeName} →`}
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href={p.href}
               className="btn btn-buy shine flex-1 text-sm"

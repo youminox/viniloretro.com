@@ -23,6 +23,32 @@ export interface AmazonProductRecommendation {
   fallbackImage?: string;
   /** Short technical highlights for transactional comparison cards */
   quickSpecs?: { label: string; value: string }[];
+  /** Ideal buyer profile for Ranking tables */
+  idealFor?: string;
+  /** Honest pros for editorial podium cards */
+  pros?: string[];
+  /** One honest drawback to boost buyer trust */
+  con?: string;
+  /** Default known color/edition options before live GetVariations responds */
+  defaultVariations?: {
+    label: string;
+    asinES?: string;
+    asinUS?: string;
+    queryES: string;
+    queryUS: string;
+    image?: string;
+  }[];
+  /** Short product display name for compact tables */
+  shortName?: string;
+  /** Technical flags for cross-comparison matrix */
+  matrixSpecs?: {
+    drive: string;
+    rpm: string;
+    bluetooth: boolean;
+    usb: boolean;
+    counterweight: boolean;
+    stylus: string;
+  };
 }
 
 /**
@@ -102,6 +128,46 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP60X turntable",
     queryES: "Audio-Technica AT-LP60X tocadiscos",
     ctaLabel: "Ver precio en Amazon",
+    shortName: "Audio-Technica AT-LP60X",
+    idealFor: "Principiantes Hi-Fi (Mejor Calidad/Precio)",
+    pros: [
+      "100% automático: cero riesgo de rayar tus vinilos",
+      "Previo Phono integrado listo para altavoces activos",
+      "Aguja de diamante ATN3600L con repuestos económicos",
+    ],
+    con: "No integra Bluetooth (para conexión inalámbrica existe el AT-LP60XBT)",
+    defaultVariations: [
+      {
+        label: "Negro Mate (Cable RCA)",
+        asinES: "B07N3XJ66N",
+        asinUS: "B07N3XJ66N",
+        queryES: "Audio-Technica AT-LP60X negro",
+        queryUS: "Audio-Technica AT-LP60X black",
+        image: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
+      },
+      {
+        label: "Versión Bluetooth (LP60XBT)",
+        asinES: "B07N3RFXRL",
+        asinUS: "B07N3RFXRL",
+        queryES: "Audio-Technica AT-LP60XBT bluetooth",
+        queryUS: "Audio-Technica AT-LP60XBT bluetooth",
+        image: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
+      },
+      {
+        label: "Bronce / Plata",
+        queryES: "Audio-Technica AT-LP60X bronce plata",
+        queryUS: "Audio-Technica AT-LP60X gunmetal brown",
+        image: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
+      },
+    ],
+    matrixSpecs: {
+      drive: "Correa",
+      rpm: "33 / 45",
+      bluetooth: false,
+      usb: false,
+      counterweight: false,
+      stylus: "Diamante cónica",
+    },
     fallbackImage: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
     quickSpecs: [
       { label: "Tracción", value: "Correa 100% Automática" },
@@ -127,7 +193,39 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP60XBT Bluetooth turntable",
     queryES: "Audio-Technica AT-LP60XBT tocadiscos bluetooth",
     ctaLabel: "Ver oferta en Amazon",
-    fallbackImage: "/images/audio-technica-at-lp60x-vs-sony-ps-lx310bt-comparativa.webp",
+    shortName: "Audio-Technica AT-LP60XBT",
+    idealFor: "Escuchar sin cables en altavoces o cascos BT",
+    pros: [
+      "Bluetooth 5.0 aptX con sonido estable y sin cables",
+      "Mantiene salida RCA analógica para altavoces Hi-Fi",
+      "Funcionamiento 100% automático con aguja de diamante",
+    ],
+    con: "Suele costar algo más que el AT-LP60X estándar solo por cable",
+    defaultVariations: [
+      {
+        label: "Negro Mate BT",
+        asinES: "B07N3RFXRL",
+        asinUS: "B07N3RFXRL",
+        queryES: "Audio-Technica AT-LP60XBT negro",
+        queryUS: "Audio-Technica AT-LP60XBT black",
+        image: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
+      },
+      {
+        label: "Blanco / Rojo",
+        queryES: "Audio-Technica AT-LP60XBT blanco rojo",
+        queryUS: "Audio-Technica AT-LP60XBT white red",
+        image: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
+      },
+    ],
+    matrixSpecs: {
+      drive: "Correa",
+      rpm: "33 / 45",
+      bluetooth: true,
+      usb: false,
+      counterweight: false,
+      stylus: "Diamante cónica",
+    },
+    fallbackImage: "/images/Tocadiscos-de-vinilo-automatico-con-transmision-de-correa.jpg",
     quickSpecs: [
       { label: "Tracción", value: "Correa 100% Automática" },
       { label: "Conexión", value: "Bluetooth 5.0 aptX + RCA" },
@@ -152,6 +250,44 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-LP120XUSB turntable",
     queryES: "Audio-Technica AT-LP120XUSB tocadiscos",
     ctaLabel: "Ver precio en Amazon",
+    shortName: "Audio-Technica AT-LP120XUSB",
+    idealFor: "Coleccionistas exigentes y nivel DJ/Estudio",
+    pros: [
+      "Tracción directa con control Pitch y luz estroboscópica",
+      "Contrapeso regulable, Anti-Skating y aguja elíptica AT-VM95E",
+      "Salida USB para digitalizar tus discos LP en PC o Mac",
+    ],
+    con: "Es 100% manual y más pesado/voluminoso que la serie LP60X",
+    defaultVariations: [
+      {
+        label: "Negro Mate USB",
+        asinES: "B07N3S4X3P",
+        asinUS: "B07N3S4X3P",
+        queryES: "Audio-Technica AT-LP120XUSB negro",
+        queryUS: "Audio-Technica AT-LP120XUSB black",
+        image: "/images/audio-technica-at-lp120xusb-analisis-opinion.webp",
+      },
+      {
+        label: "Plata Clásico",
+        queryES: "Audio-Technica AT-LP120XUSB plata",
+        queryUS: "Audio-Technica AT-LP120XUSB silver",
+        image: "/images/audio-technica-at-lp120xusb-analisis-opinion.webp",
+      },
+      {
+        label: "Versión Bluetooth (LP120XBT)",
+        queryES: "Audio-Technica AT-LP120XBT-USB",
+        queryUS: "Audio-Technica AT-LP120XBT-USB",
+        image: "/images/audio-technica-at-lp120xusb-analisis-opinion.webp",
+      },
+    ],
+    matrixSpecs: {
+      drive: "Tracción Directa",
+      rpm: "33 / 45 / 78",
+      bluetooth: false,
+      usb: true,
+      counterweight: true,
+      stylus: "Diamante elíptica",
+    },
     fallbackImage: "/images/audio-technica-at-lp120xusb-analisis-opinion.webp",
     quickSpecs: [
       { label: "Tracción", value: "Directa (Motor Quartz)" },
@@ -177,6 +313,32 @@ export const CATALOG = {
     queryUS: "Sony PS-LX310BT turntable",
     queryES: "Sony PS-LX310BT tocadiscos bluetooth",
     ctaLabel: "Ver disponibilidad en Amazon",
+    shortName: "Sony PS-LX310BT",
+    idealFor: "Diseño minimalista + Bluetooth de 1 botón",
+    pros: [
+      "Emparejamiento Bluetooth rapidísimo con 1 solo botón",
+      "Selector de 3 niveles de ganancia (Bajo / Medio / Alto)",
+      "Estética minimalista muy elegante y tapa robusta",
+    ],
+    con: "No permite cambiar la cápsula completa (solo la aguja) y es más caro que el LP60X",
+    defaultVariations: [
+      {
+        label: "Negro Minimalista (BT + USB)",
+        asinES: "B07PBLD4QN",
+        asinUS: "B07PBLD4QN",
+        queryES: "Sony PS-LX310BT",
+        queryUS: "Sony PS-LX310BT",
+        image: "/images/sony-ps-lx310bt-tocadiscos-bluetooth-analisis.webp",
+      },
+    ],
+    matrixSpecs: {
+      drive: "Correa",
+      rpm: "33 / 45",
+      bluetooth: true,
+      usb: true,
+      counterweight: false,
+      stylus: "Diamante cónica",
+    },
     fallbackImage: "/images/sony-ps-lx310bt-tocadiscos-bluetooth-analisis.webp",
     quickSpecs: [
       { label: "Tracción", value: "Correa 100% Automática" },
@@ -202,6 +364,44 @@ export const CATALOG = {
     queryUS: "Crosley Cruiser Plus Vintage Turntable",
     queryES: "Crosley Cruiser Plus tocadiscos maletin",
     ctaLabel: "Ver colores y precio en Amazon",
+    shortName: "Crosley Cruiser Plus",
+    idealFor: "Regalo portátil vintage con altavoces integrados",
+    pros: [
+      "Listo para sonar nada más sacarlo de la caja (portátil)",
+      "Disponible en varios colores pastel y clásicos retro",
+      "Incluye Bluetooth de entrada y salida + control de Pitch",
+    ],
+    con: "Cápsula cerámica básica: para coleccionistas frecuentes conviene subir al AT-LP60X",
+    defaultVariations: [
+      {
+        label: "Verde Salvia / Turquesa",
+        asinES: "B09G8LN8ZT",
+        asinUS: "B09G8LN8ZT",
+        queryES: "Crosley Cruiser Plus verde turquesa",
+        queryUS: "Crosley Cruiser Plus sage turquoise",
+        image: "/images/Crosley-CR8017B-SA-Voyager-Tocadiscos-de-vinilo-portatil.jpg",
+      },
+      {
+        label: "Negro Clásico",
+        queryES: "Crosley Cruiser Plus negro",
+        queryUS: "Crosley Cruiser Plus black",
+        image: "/images/Tocadiscos-de-vinilo-de-3-velocidades-con-altavoces-color-negro.jpg",
+      },
+      {
+        label: "Crema / Vintage",
+        queryES: "Crosley Cruiser Plus crema",
+        queryUS: "Crosley Cruiser Plus cream",
+        image: "/images/Crosley-CR8017B-SA-Voyager-Tocadiscos-de-vinilo-portatil.jpg",
+      },
+    ],
+    matrixSpecs: {
+      drive: "Correa",
+      rpm: "33 / 45 / 78",
+      bluetooth: true,
+      usb: false,
+      counterweight: false,
+      stylus: "Rubí / Zafiro",
+    },
     fallbackImage: "/images/Crosley-CR8017B-SA-Voyager-Tocadiscos-de-vinilo-portatil.jpg",
     quickSpecs: [
       { label: "Formato", value: "Maletín Portátil Retro" },
@@ -227,6 +427,38 @@ export const CATALOG = {
     queryUS: "Victrola 6-in-1 Nostalgic Wood Record Player",
     queryES: "Victrola 6-in-1 tocadiscos madera retro",
     ctaLabel: "Ver precio en Amazon",
+    shortName: "Victrola 6-en-1 Nostalgic",
+    idealFor: "Todo-en-uno decorativo en madera (CD + Cassette + LP)",
+    pros: [
+      "Reproduce todos los formatos: vinilo, CD, cassette, radio FM y BT",
+      "Acabado clásico en madera que destaca como mueble decorativo",
+      "No necesita altavoces externos para empezar a usarlo",
+    ],
+    con: "Sonido menos Hi-Fi que un equipo modular AT-LP60X + altavoces Edifier",
+    defaultVariations: [
+      {
+        label: "Madera Caoba",
+        asinES: "B00NQL8Z16",
+        asinUS: "B00NQL8Z16",
+        queryES: "Victrola 6-en-1 caoba madera",
+        queryUS: "Victrola 6-in-1 mahogany",
+        image: "/images/Tocadiscos-de-vinilo-de-3-velocidades-con-altavoces-cafe-oscuro.jpg",
+      },
+      {
+        label: "Roble / Espresso",
+        queryES: "Victrola 6-en-1 roble espresso",
+        queryUS: "Victrola 6-in-1 oak espresso",
+        image: "/images/Tocadiscos-de-vinilo-de-3-velocidades-con-altavoces-cafe-oscuro.jpg",
+      },
+    ],
+    matrixSpecs: {
+      drive: "Correa",
+      rpm: "33 / 45 / 78",
+      bluetooth: true,
+      usb: false,
+      counterweight: false,
+      stylus: "Zafiro / Rubí",
+    },
     fallbackImage: "/images/Tocadiscos-de-vinilo-de-3-velocidades-con-altavoces-cafe-oscuro.jpg",
     quickSpecs: [
       { label: "Formato", value: "6-en-1 (Vinilo/CD/Radio/BT)" },
@@ -252,6 +484,36 @@ export const CATALOG = {
     queryUS: "Marshall Acton III Bluetooth Speaker",
     queryES: "Marshall Acton III altavoz",
     ctaLabel: "Ver oferta Marshall en Amazon",
+    shortName: "Marshall Acton III",
+    idealFor: "Estética rockera clásica + potencia analógica y BT",
+    pros: [
+      "Diseño icónico de amplificador Marshall con perillas de latón",
+      "Entrada 3.5 mm directa para tocadiscos + Bluetooth 5.2",
+      "Graves profundos y agudos nítidos ideales para rock en vinilo",
+    ],
+    con: "Al ser un solo altavoz compacto, tiene menor separación estéreo que un par de monitores",
+    defaultVariations: [
+      {
+        label: "Negro Clásico",
+        asinES: "B0BC27MM5Z",
+        asinUS: "B0BC27MM5Z",
+        queryES: "Marshall Acton III negro",
+        queryUS: "Marshall Acton III black",
+        image: "/images/tocadiscos-altavoz-marshall-setup.webp",
+      },
+      {
+        label: "Crema / Marrón",
+        queryES: "Marshall Acton III crema marron",
+        queryUS: "Marshall Acton III cream brown",
+        image: "/images/tocadiscos-altavoz-marshall-setup.webp",
+      },
+    ],
+    fallbackImage: "/images/tocadiscos-altavoz-marshall-setup.webp",
+    quickSpecs: [
+      { label: "Conexión", value: "Aux 3.5 mm + BT 5.2" },
+      { label: "Controles", value: "Graves y Agudos en Latón" },
+      { label: "Estilo", value: "Amplificador Rock Clásico" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   EDIFIER_R1280DB: {
@@ -271,6 +533,30 @@ export const CATALOG = {
     queryUS: "Edifier R1280DB Powered Bluetooth Bookshelf Speakers",
     queryES: "Edifier R1280DB altavoces activos tocadiscos",
     ctaLabel: "Ver precio en Amazon",
+    shortName: "Edifier R1280DB (42W)",
+    idealFor: "Sonido estéreo real sin necesitar amplificador aparte",
+    pros: [
+      "Conexión directa por cable RCA al tocadiscos + Bluetooth + Óptica",
+      "Caja de madera MDF que ofrece bajos cálidos y escena estéreo real",
+      "Mando a distancia y control lateral de graves/agudos",
+    ],
+    con: "Requieren espacio en estantería a ambos lados para lograr la mejor separación estéreo",
+    defaultVariations: [
+      {
+        label: "Madera Clásica",
+        asinES: "B0719C132V",
+        asinUS: "B0719C132V",
+        queryES: "Edifier R1280DB madera",
+        queryUS: "Edifier R1280DB wood",
+        image: "/images/edifier-r1280db-mejores-altavoces-para-tocadiscos.webp",
+      },
+      {
+        label: "Negro Mate",
+        queryES: "Edifier R1280DB negro",
+        queryUS: "Edifier R1280DB black",
+        image: "/images/edifier-r1280db-mejores-altavoces-para-tocadiscos.webp",
+      },
+    ],
     fallbackImage: "/images/edifier-r1280db-mejores-altavoces-para-tocadiscos.webp",
     quickSpecs: [
       { label: "Potencia", value: "42W RMS Estéreo" },
@@ -296,6 +582,19 @@ export const CATALOG = {
     queryUS: "Audio-Technica ATN3600L replacement stylus",
     queryES: "Audio-Technica ATN3600L aguja tocadiscos",
     ctaLabel: "Ver repuesto en Amazon",
+    shortName: "Aguja ATN3600L Oficial",
+    idealFor: "Reemplazo original para AT-LP60X, Sony y Pioneer",
+    pros: [
+      "Punta de diamante original (500–1.000 h de vida útil)",
+      "Instalación rápida tipo clic en menos de 10 segundos",
+    ],
+    con: "Solo compatible con cápsulas de la familia AT3600L / CN5625",
+    fallbackImage: "/images/Como-saber-cuando-cambiar-la-pua-de-un-tocadiscos.jpg",
+    quickSpecs: [
+      { label: "Punta", value: "Diamante Cónica 0.6 mil" },
+      { label: "Vida útil", value: "500 – 1.000 horas" },
+      { label: "Montaje", value: "Clic sin herramientas" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   NEEDLE_ATVMN95E: {
@@ -315,6 +614,19 @@ export const CATALOG = {
     queryUS: "Audio-Technica AT-VMN95E Elliptical Replacement Stylus",
     queryES: "Audio-Technica AT-VMN95E aguja eliptica",
     ctaLabel: "Ver precio en Amazon",
+    shortName: "Aguja Elíptica AT-VMN95E",
+    idealFor: "Mejora audiófila para AT-LP120XUSB y serie VM95",
+    pros: [
+      "Corte elíptico que extrae mayor detalle y menos sibilancia",
+      "Intercambiable en toda la gama de cápsulas VM95",
+    ],
+    con: "No sirve para modelos LP60X (requiere cápsula serie VM95)",
+    fallbackImage: "/images/Como-saber-que-aguja-comprar-para-tocadiscos.jpg",
+    quickSpecs: [
+      { label: "Punta", value: "Diamante Elíptica" },
+      { label: "Compatibilidad", value: "Serie VM95 / LP120X" },
+      { label: "Nivel", value: "Alta Fidelidad Hi-Fi" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   NEEDLE_UNIVERSAL_PACK: {
@@ -332,6 +644,19 @@ export const CATALOG = {
     queryUS: "turntable replacement needles pack of 4 Crosley Victrola",
     queryES: "agujas repuesto tocadiscos pack 4 Crosley Victrola",
     ctaLabel: "Ver pack de 4 en Amazon",
+    shortName: "Pack x4 Agujas Universales",
+    idealFor: "Tocadiscos de maletín (Crosley, Victrola, Prixton)",
+    pros: [
+      "4 repuestos por precio muy económico con estuche",
+      "Encaje universal rojo para el 90% de tocadiscos portátiles",
+    ],
+    con: "Las púas de rubí duran ~60–100 h, por eso conviene cambiarlas con frecuencia",
+    fallbackImage: "/images/Como-saber-si-la-aguja-del-tocadiscos-esta-mala.jpg",
+    quickSpecs: [
+      { label: "Unidades", value: "Pack de 4 púas" },
+      { label: "Compatibilidad", value: "Crosley / Victrola / Prixton" },
+      { label: "Uso", value: "Reemplazo rápido" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   CLEANING_KIT_4IN1: {
@@ -349,6 +674,19 @@ export const CATALOG = {
     queryUS: "vinyl record cleaning kit velvet brush alcohol free",
     queryES: "kit limpieza discos vinilo cepillo terciopelo liquido",
     ctaLabel: "Ver kit de limpieza en Amazon",
+    shortName: "Kit Limpieza Vinilos 4-en-1",
+    idealFor: "Eliminar estática y cuidar LPs antiguos y nuevos",
+    pros: [
+      "Reduce chasquidos y protege la aguja contra pelusa acumulada",
+      "Líquido sin alcohol seguro para vinilos de 180g y clásicos",
+    ],
+    con: "Conviene pasarlo en seco antes de cada escucha para mejores resultados",
+    fallbackImage: "/images/Como-cuidar-un-tocadiscos.jpg",
+    quickSpecs: [
+      { label: "Incluye", value: "Cepillo + Líquido + Cepillo Púa" },
+      { label: "Fórmula", value: "Antiestática sin alcohol" },
+      { label: "Uso", value: "LPs 33/45 RPM y Agujas" },
+    ],
   } satisfies AmazonProductRecommendation,
 
   VINYL_SLEEVES_PACK: {
@@ -366,6 +704,19 @@ export const CATALOG = {
     queryUS: "vinyl record sleeves inner outer 50 pack 12 inch",
     queryES: "fundas discos vinilo 12 pulgadas antiestaticas pack 50",
     ctaLabel: "Ver fundas en Amazon",
+    shortName: "Pack 50 Fundas Antiestáticas",
+    idealFor: "Conservar portadas y surcos libres de estática",
+    pros: [
+      "Polietileno sin ácido compatible con álbumes dobles Gatefold",
+      "Evita micro-arañazos causados por sobres de papel cartón",
+    ],
+    con: "Pensadas para LPs de 12 pulgadas (no para singles de 7\")",
+    fallbackImage: "/images/El-Renacer-del-Vinilo-La-Magia-de-los-Discos-de-Vinilo.jpg",
+    quickSpecs: [
+      { label: "Cantidad", value: "Pack de 50 unidades" },
+      { label: "Tamaño", value: "12 pulgadas (LP / Gatefold)" },
+      { label: "Material", value: "Antiestático sin ácido" },
+    ],
   } satisfies AmazonProductRecommendation,
 };
 
@@ -1325,5 +1676,157 @@ export function getContextualAmazonProducts(
       CATALOG.AT_LP60X,
       CATALOG.CLEANING_KIT_4IN1,
     ],
+  };
+}
+
+export type ArticleCommercialMode =
+  | "single-product"
+  | "vs-comparison"
+  | "top-ranking"
+  | "informational";
+
+export interface ArticleAmazonBlueprint {
+  mode: ArticleCommercialMode;
+  sectionTitle: string;
+  sectionSubtitle: string;
+  products: AmazonProductRecommendation[];
+  comboPartner?: AmazonProductRecommendation;
+  vsPair?: [AmazonProductRecommendation, AmazonProductRecommendation];
+  searchQueryES?: string;
+  searchQueryUS?: string;
+}
+
+const SINGLE_PRODUCT_SLUG_PATTERNS = [
+  "audio-technica-at-lp60x-analisis",
+  "audio-technica-at-lp120xusb-analisis",
+  "sony-ps-lx310bt-tocadiscos",
+  "victrola-6-en-1-tocadiscos",
+  "edifier-r1280db-mejores-altavoces",
+  "tocadiscos-prixton-vc400",
+  "tocadiscos-crosley",
+  "tocadiscos-de-vinilo-marshall",
+];
+
+const CURIOSIDADES_TRANSACTIONAL_PATTERNS = [
+  "comprar-un-tocadiscos",
+  "que-aguja-comprar",
+  "cambiar-la-pua",
+  "cambiar-la-aguja",
+  "aguja-del-tocadiscos-esta-mala",
+  "cuanto-dura-la-aguja",
+  "conecta-tu-tocadiscos",
+  "mejores-tocadiscos",
+  "cual-es-la-mejor-marca-de-tocadiscos",
+];
+
+/**
+ * Classifies every URL in viniloretro.com into its optimal Amazon Creators API layout
+ * without changing any route, slug, or canonical URL.
+ */
+export function getArticleAmazonBlueprint(
+  slug: string,
+  category: string,
+  title: string
+): ArticleAmazonBlueprint {
+  const ctx = getContextualAmazonProducts(slug, category, title);
+  const s = slug.toLowerCase();
+
+  // 1. Direct Head-to-Head VS Comparison
+  if (s.includes("-vs-") && (category === "resenas" || s.includes("comparativa"))) {
+    const prodA = CATALOG.AT_LP60X;
+    const prodB = CATALOG.SONY_PSLX310BT;
+    return {
+      mode: "vs-comparison",
+      sectionTitle: ctx.sectionTitle,
+      sectionSubtitle: ctx.sectionSubtitle,
+      products: [prodA, prodB, CATALOG.AT_LP60XBT],
+      vsPair: [prodA, prodB],
+    };
+  }
+
+  // 2. Single-Product Dedicated Reviews
+  if (
+    category === "resenas" &&
+    SINGLE_PRODUCT_SLUG_PATTERNS.some((pat) => s.includes(pat))
+  ) {
+    const primary = ctx.products[0];
+    let comboPartner: AmazonProductRecommendation = CATALOG.EDIFIER_R1280DB;
+    if (primary.id === "edifier-r1280db" || primary.id === "marshall-acton-iii") {
+      comboPartner = CATALOG.AT_LP60XBT;
+    } else if (primary.id === "at-lp120xusb") {
+      comboPartner = CATALOG.EDIFIER_R1280DB;
+    } else if (primary.id === "victrola-6in1" || primary.id === "crosley-cruiser-plus") {
+      comboPartner = CATALOG.CLEANING_KIT_4IN1;
+    }
+
+    const extraRivals = [
+      CATALOG.AT_LP60X,
+      CATALOG.AT_LP60XBT,
+      CATALOG.SONY_PSLX310BT,
+      CATALOG.AT_LP120XUSB,
+    ].filter((r) => !ctx.products.some((p) => p.id === r.id));
+
+    return {
+      mode: "single-product",
+      sectionTitle: ctx.sectionTitle,
+      sectionSubtitle: ctx.sectionSubtitle,
+      products: [...ctx.products, ...extraRivals].slice(0, 4),
+      comboPartner,
+    };
+  }
+
+  // 3. Top Rankings, Category Buying Guides & Needle/Speaker Guides
+  if (
+    category === "resenas" ||
+    (category === "curiosidades" &&
+      CURIOSIDADES_TRANSACTIONAL_PATTERNS.some((pat) => s.includes(pat)))
+  ) {
+    let rankingPool: AmazonProductRecommendation[] = [...ctx.products];
+    if (s.includes("aguja") || s.includes("pua")) {
+      rankingPool = [
+        CATALOG.NEEDLE_ATN3600L,
+        CATALOG.NEEDLE_UNIVERSAL_PACK,
+        CATALOG.NEEDLE_ATVMN95E,
+        CATALOG.CLEANING_KIT_4IN1,
+      ];
+    } else if (s.includes("altavoces") || s.includes("conecta")) {
+      rankingPool = [
+        CATALOG.EDIFIER_R1280DB,
+        CATALOG.MARSHALL_ACTON_III,
+        CATALOG.AT_LP60XBT,
+        CATALOG.AT_LP60X,
+      ];
+    } else {
+      const fillers = [
+        CATALOG.AT_LP60X,
+        CATALOG.AT_LP60XBT,
+        CATALOG.SONY_PSLX310BT,
+        CATALOG.AT_LP120XUSB,
+        CATALOG.VICTROLA_EMPIRE_6IN1,
+      ];
+      for (const f of fillers) {
+        if (rankingPool.length < 5 && !rankingPool.some((p) => p.id === f.id)) {
+          rankingPool.push(f);
+        }
+      }
+    }
+
+    return {
+      mode: "top-ranking",
+      sectionTitle: ctx.sectionTitle,
+      sectionSubtitle: ctx.sectionSubtitle,
+      products: rankingPool,
+    };
+  }
+
+  // 4. All Informational Articles (Decades 50s-90s, Opera, Vinyl Culture & History)
+  const firstProd = ctx.products[0];
+  return {
+    mode: "informational",
+    sectionTitle: ctx.sectionTitle,
+    sectionSubtitle: ctx.sectionSubtitle,
+    products: [...ctx.products],
+    searchQueryES: firstProd.queryES,
+    searchQueryUS: firstProd.queryUS,
   };
 }
