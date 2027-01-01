@@ -80,30 +80,7 @@ export function buildAmazonUrl(
  * based on browser timezone and language locale.
  */
 export function detectUserAmazonRegion(): AmazonStoreRegion {
-  if (typeof window === "undefined") {
-    return "ES"; // Default SSR fallback (Spain is #1 country in GSC with 62 clicks / 6,391 imp.)
-  }
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    const lang = (navigator.language || "").toLowerCase();
-
-    if (
-      tz === "Europe/Madrid" ||
-      tz === "Atlantic/Canary" ||
-      tz === "Europe/Ceuta" ||
-      lang === "es-es"
-    ) {
-      return "ES";
-    }
-
-    if (tz.startsWith("Europe/")) {
-      return "ES";
-    }
-
-    return "US";
-  } catch {
-    return "ES";
-  }
+  return "ES";
 }
 
 // ============================================================================
