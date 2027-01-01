@@ -57,12 +57,14 @@ h4 {
   letter-spacing: -0.02em;
 }
 
+@layer components {
 .wrap {
   width: 100%;
   max-width: var(--wrap);
   margin: 0 auto;
   padding-left: clamp(18px, 5vw, 32px);
   padding-right: clamp(18px, 5vw, 32px);
+}
 }
 
 ::selection {
